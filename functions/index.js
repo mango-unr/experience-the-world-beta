@@ -6,7 +6,7 @@
  *
  *  createVoice        – turns a parent's one-minute recording into an ElevenLabs voice (needs consent)
  *  generateVoiceovers – reads hotspot words in that voice and saves the audio to the family's folder
- *  deleteVoice        – deletes the voice at ElevenLabs and all automatic voiceovers
+ *  deleteVoice        – deletes the voice at ElevenLabs (and its History copies) and all automatic voiceovers
  *
  * Data:
  *  voices/<account id>                      (database) voice id, consent time, which voiceovers exist.
@@ -85,7 +85,27 @@ async function saveAudio(path, buf) {
   });
 }
 
+// ElevenLabs keeps a copy of every voiceover in the account's History. Delete those made with this voice,
+// so deleting a family's voice leaves nothing of theirs at ElevenLabs. The key needs History access (read and write).
+async function deleteElevenLabsHistory(key, voiceId) {
+  for (let round = 0; round < 20; round++) {
+    const r = await fetch(`${API}/history?page_size=1000&voice_id=${encodeURIComponent(voiceId)}`, { headers: { "xi-api-key": key } });
+    if (!r.ok) { logger.warn("Couldn't list ElevenLabs history", { status: r.status }); return; }
+    const page = await r.json();
+    const ids = (page.history || []).map((h) => h.history_item_id).filter(Boolean);
+    if (!ids.length) return;
+    for (let i = 0; i < ids.length; i += 10) {
+      await Promise.all(ids.slice(i, i + 10).map(async (id) => {
+        const d = await fetch(`${API}/history/${encodeURIComponent(id)}`, { method: "DELETE", headers: { "xi-api-key": key } });
+        if (!d.ok && d.status !== 404) logger.warn("Couldn't delete an ElevenLabs history item", { status: d.status });
+      }));
+    }
+    if (!page.has_more) return;
+  }
+}
+
 async function deleteElevenLabsVoice(key, voiceId) {
+  await deleteElevenLabsHistory(key, voiceId);
   const r = await fetch(`${API}/voices/${encodeURIComponent(voiceId)}`, { method: "DELETE", headers: { "xi-api-key": key } });
   if (!r.ok && r.status !== 404) logger.warn("Couldn't delete ElevenLabs voice", { status: r.status });
 }
@@ -94,7 +114,7 @@ async function deleteAutoFiles(uid) {
   await bucket().deleteFiles({ prefix: `families/${uid}/auto/` }).catch(() => {});
 }
 
-exports.createVoice = onCall({ secrets: [ELEVENLABS_API_KEY], timeoutSeconds: 120, memory: "512MiB" }, async (req) => {
+exports.createVoice = onCall({ secrets: [ELEVENLABS_API_KEY], timeoutSeconds: 180, memory: "512MiB" }, async (req) => {
   const uid = signedInUser(req);
   const { samplePath, consent } = req.data || {};
   if (consent !== true) throw new HttpsError("failed-precondition", "Please agree before we create your voice.");
@@ -176,7 +196,7 @@ exports.generateVoiceovers = onCall({ secrets: [ELEVENLABS_API_KEY], timeoutSeco
   return { made, skipped: items.length - todo.length };
 });
 
-exports.deleteVoice = onCall({ secrets: [ELEVENLABS_API_KEY], timeoutSeconds: 60 }, async (req) => {
+exports.deleteVoice = onCall({ secrets: [ELEVENLABS_API_KEY], timeoutSeconds: 180 }, async (req) => {
   const uid = signedInUser(req);
   const ref = db.collection("voices").doc(uid);
   const voice = (await ref.get()).data();

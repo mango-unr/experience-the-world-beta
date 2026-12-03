@@ -73,6 +73,7 @@ button.remove{color:var(--danger);border-color:var(--danger);background:transpar
 .timer{font-family:var(--display);font-weight:600;font-size:1.3rem;font-variant-numeric:tabular-nums}
 .pbar{height:8px;border-radius:4px;background:var(--line);width:100%;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--btn);border-radius:4px}
 .hint{font-size:.85rem;color:var(--muted);text-align:center}
+.plink{font-size:.85rem;color:var(--muted);text-decoration:underline;padding:10px;align-self:center}
 #obWave{width:100%;max-width:320px;height:64px}
 .vrow{border:2px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .vhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -170,6 +171,7 @@ button.back svg{width:26px;height:26px}
   <label class="remember" for="remember" id="rememberRow" hidden><input type="checkbox" id="remember"> Keep me signed in on this device</label>
   <button type="button" class="primary" id="loginSignOut" hidden>Sign out</button>
   <p class="loginMsg" id="loginMsg">Loading…</p>
+  <a class="plink" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>
 </div>
 
 <!-- Voice setup: shown once to each family after their first sign-in, and from Grown-ups -->
@@ -223,7 +225,7 @@ button.back svg{width:26px;height:26px}
       <p>Your voice and voiceovers are <b>private to your family’s account</b>. No other families can access them.</p>
       <p>You can delete your voice at any time in Grown-ups.</p>
     </div>
-    <label class="check" for="obAgree"><input type="checkbox" id="obAgree"> I agree to my voice being used to create voiceovers in this app</label>
+    <label class="check" for="obAgree"><input type="checkbox" id="obAgree"> This is my own voice, I’m 18 or over, and I agree to it being used to create voiceovers in this app</label>
     <button type="button" class="primary btn-wide" id="obCreate" disabled>Create my voice</button>
     <button type="button" class="linkbtn" id="obBack4">Back</button>
     <p class="hint" id="obMsg"></p>
@@ -1069,7 +1071,7 @@ async function runSetup(){
       const path='families/'+uid()+'/sample/sample-'+Date.now()+'.'+ext;
       await upload(path,obBlob,'audio');
       waitStep(1);
-      await fns.httpsCallable('createVoice')({samplePath:path,consent:true});
+      await fns.httpsCallable('createVoice',{timeout:200000})({samplePath:path,consent:true});
       wait.voiceMade=true;voiceState.exists=true;voiceState.loaded=true;forgetAuto();
     }
     // any voiceover that fails here is made later, the next time that place is opened
@@ -1095,7 +1097,7 @@ function renderVoiceCard(){const c=$('vcard');if(!c)return;
     $('vRedo').onclick=()=>{closePanel();openOnboarding(2,'grownups')};
     $('vDel').onclick=()=>{$('vConfirm').hidden=false};$('vDelNo').onclick=()=>{$('vConfirm').hidden=true};
     $('vDelYes').onclick=async()=>{$('vDelYes').disabled=true;$('vMsg').textContent='Deleting…';
-      try{await fns.httpsCallable('deleteVoice')({});voiceState.exists=false;forgetAuto();openParent()}
+      try{await fns.httpsCallable('deleteVoice',{timeout:200000})({});voiceState.exists=false;forgetAuto();openParent()}
       catch(e){$('vMsg').textContent='Couldn’t delete just now. Please try again.';$('vDelYes').disabled=false}};
   }else{
     c.innerHTML=head('Set up my voice')+'<p>Create voiceovers automatically in your voice.</p><div class="bar"><button type="button" class="primary" id="vSetup">Set up my voice</button></div>';

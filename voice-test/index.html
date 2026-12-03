@@ -555,7 +555,9 @@ function redraw(){if(!viewer)return;
 // before showing a friendly message with a Try again button.
 function loadScene(a,tries){tries=tries||0;$('loadErr').hidden=true;
   if(viewer){try{viewer.destroy()}catch(e){}viewer=null}
-  const v=pannellum.viewer('pano',{type:'equirectangular',panorama:a.image,autoLoad:true,showControls:false,hfov:50,minHfov:50,maxHfov:100,hotSpots:spots.map(cfg)});
+  // Starting zoom fits the screen shape: on a tall phone it stays about 50 as before, on a wide laptop it opens zoomed out (up to 100) so it shows the same height of view
+  const pv=$('pano'),asp=pv.clientWidth/Math.max(1,pv.clientHeight),startHfov=Math.max(50,Math.min(100,Math.round(2*Math.atan(asp)*180/Math.PI)));
+  const v=pannellum.viewer('pano',{type:'equirectangular',panorama:a.image,autoLoad:true,showControls:false,hfov:startHfov,minHfov:50,maxHfov:100,hotSpots:spots.map(cfg)});
   viewer=v;
   v.on('error',()=>{if(viewer!==v||cur!==a)return;
     if(tries<2){setTimeout(()=>{if(viewer===v&&cur===a)loadScene(a,tries+1)},1500*(tries+1));return}

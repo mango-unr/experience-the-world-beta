@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Experience the World</title>
+<title>Experience the World (voice test)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Lexend:wght@400;500&display=swap">
 <style>
@@ -51,9 +51,75 @@ textarea{min-height:70px;resize:vertical}
 .home p{margin:0;font-size:1.25rem;line-height:1.6;max-width:30ch}
 .home button{font-size:1.3rem;padding:16px 48px;min-height:60px}
 button.danger{background:var(--danger);color:var(--danger-fg);border-color:var(--danger)}
+button.remove{color:var(--danger);border-color:var(--danger);background:transparent}
 .picview{position:fixed;inset:0;z-index:30;background:rgba(10,20,20,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
   padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .picview img{max-width:100%;max-height:calc(100% - 90px);border-radius:16px;object-fit:contain}
+.home#login{z-index:25}
+/* Voice setup (first-time welcome and recording) */
+.home#ob{z-index:24;align-items:center;justify-content:flex-start;text-align:left;overflow:auto}
+.obv{width:min(100%,480px);display:flex;flex-direction:column;gap:16px;margin:auto 0}
+.obv h1{text-align:left}.obv p{max-width:none}
+.obcard{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.obcard ul{margin:0;padding-left:20px;line-height:1.6}
+.obv .btn-wide{width:100%;justify-content:center}
+.linkbtn{background:none;border:0;color:var(--btn);text-decoration:underline;font-family:var(--body);font-weight:400;font-size:1rem;min-height:44px;align-self:center;padding:8px}
+.obsplit{height:100%;margin:0}
+.obtop{flex:6;min-height:0;display:flex;flex-direction:column;gap:10px}
+.obscript{flex:1;overflow-y:auto;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:16px;font-size:1.25rem;line-height:1.7;white-space:pre-line}
+.obbot{flex:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-top:2px solid var(--line);padding-top:12px}
+.recbtn{width:84px;height:84px;min-height:84px;border-radius:50%;padding:0;justify-content:center;background:var(--danger);border-color:var(--danger);box-shadow:0 0 0 8px color-mix(in srgb,var(--danger) 18%,transparent)}
+.recbtn svg{width:36px;height:36px}
+.timer{font-family:var(--display);font-weight:600;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.pbar{height:8px;border-radius:4px;background:var(--line);width:100%;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--btn);border-radius:4px}
+.hint{font-size:.85rem;color:var(--muted);text-align:center}
+#obWave{width:100%;max-width:320px;height:64px}
+.vrow{border:2px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.vhead h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.15rem}
+.badge{font-size:.85rem;border-radius:8px;padding:3px 10px;background:var(--soft-bg);color:var(--fg);border:1px solid var(--line)}
+.badge.own{border-color:var(--btn);color:var(--btn)}
+.words{background:var(--soft-bg);border-radius:12px;padding:10px 12px;font-size:1.1rem!important;line-height:1.6}
+.choice{display:flex;gap:8px}.choice button{flex:1;justify-content:center;background:var(--surface);color:var(--fg);border:2px solid var(--line)}
+.choice button[aria-pressed="true"]{border-color:var(--btn);color:var(--btn);background:var(--surface);font-weight:600}
+.recrow{display:flex;align-items:center;gap:14px}
+.recbtn.sm{width:64px;height:64px;min-height:64px;box-shadow:0 0 0 6px color-mix(in srgb,var(--danger) 18%,transparent);flex:none}
+.recbtn.sm svg{width:28px;height:28px}
+.xbtn{width:44px;height:44px;min-height:44px;border-radius:50%;padding:0;justify-content:center;flex:none;color:var(--danger);border:2px solid var(--danger);background:transparent;font-size:1.3rem;line-height:1}
+.vrow .player{padding-right:6px}
+.mbar{position:relative;width:100%}.mtick{position:absolute;top:-5px;width:2px;height:18px;background:var(--muted)}
+#obBar.short{background:var(--danger)}
+.mlabels{position:relative;width:100%;height:2.6em;font-size:.8rem;color:var(--muted);line-height:1.25}.mlabels span{position:absolute;top:2px}
+.cslot{display:flex;flex-direction:column;gap:6px;visibility:hidden}.cslot .hint{min-height:1.4em}.cslot.on{visibility:visible}
+.player{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;width:100%}
+.player .pp{width:44px;height:44px;min-height:44px;border-radius:50%;padding:0;justify-content:center;background:var(--btn);border-color:var(--btn);flex:none}
+.player .pp svg{width:20px;height:20px}
+.player .ptime{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.check{display:flex;flex-direction:row;gap:12px;align-items:flex-start;font-size:1rem;color:var(--fg);cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--btn);margin:2px 0 0;flex:none}
+.vcard{background:var(--soft-bg);border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.vcard p{font-size:1rem!important}
+.spinner{width:48px;height:48px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--btn);animation:spin 1s linear infinite;align-self:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.obv p{font-size:1.05rem}
+.home .recbtn{padding:0;min-height:84px;font-size:1rem}
+.home .linkbtn{padding:8px;min-height:44px;font-size:1rem}
+.home .player .pp{padding:0;min-height:44px}
+.home .obv button.btn-wide,.home .obbot .bar button{padding:14px 18px;min-height:56px;font-size:1.1rem}
+@media (prefers-reduced-motion:reduce){.spinner{animation-duration:3s}}
+.wglobe{width:120px;height:120px;align-self:center}
+.wdots{display:flex;gap:10px;justify-content:center}
+.wdots span{width:12px;height:12px;border-radius:50%;background:var(--line);transition:background .3s}
+.wdots span.done{background:var(--btn)}
+.wdots span.now{background:var(--btn);animation:wpulse 1.2s ease-in-out infinite}
+@keyframes wpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+.wbar{width:100%;max-width:320px;height:10px;border-radius:5px;background:var(--line);overflow:hidden;align-self:center}
+.wbar i{display:block;height:100%;width:0;background:var(--btn);transition:width .5s linear}
+.wslow{color:var(--fg)!important;font-weight:600}
+@media (prefers-reduced-motion:reduce){.wdots span.now{animation-duration:3s}}
+.remember{flex-direction:row;align-items:center;gap:10px;font-size:1.05rem;color:var(--fg);cursor:pointer}
+.remember input{width:24px;height:24px;accent-color:var(--btn);margin:0}
+.loginMsg{font-size:1rem!important;color:var(--muted)}
 .advs{display:flex;flex-direction:column;gap:16px;width:min(100%,420px)}
 .home .advs button{justify-content:center;text-align:center;width:100%;padding:18px 24px;min-height:72px;font-size:1.3rem}
 button.back{width:52px;padding:0;justify-content:center;background:var(--surface);color:var(--fg);border-color:var(--line)}
@@ -62,15 +128,141 @@ button.back svg{width:26px;height:26px}
 .line{border-top:2px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
 .line h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.2rem}
 .line p{font-size:1.05rem}
+.loaderr{position:fixed;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,380px);background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.loaderr p{margin:0;font-size:1.1rem}
+.pnlm-info-box{display:none!important}
+.top .scpill{margin-left:auto;background:rgba(0,0,0,.55);color:#fff;border:0;font-size:.85rem;border-radius:999px;padding:6px 11px;min-height:36px;font-family:var(--body);white-space:nowrap;cursor:pointer}
+.skipbg{position:fixed;inset:0;z-index:6;background:transparent}
+.skip{position:fixed;z-index:7;right:max(12px,env(safe-area-inset-right,0px));top:calc(56px + env(safe-area-inset-top,0px));width:max-content;max-width:calc(100vw - 24px);background:var(--surface);color:var(--fg);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3);padding:4px}
+.skip .mh{font-size:.7rem;color:var(--muted,#5a706e);padding:5px 9px 2px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.skip button{display:flex;width:100%;align-items:center;gap:8px;padding:6px 9px;min-height:38px;border:0;border-radius:8px;background:none;color:inherit;font:500 .85rem var(--body);text-align:left;cursor:pointer;white-space:nowrap}
+.skip button .n{flex:none;width:20px;height:20px;border-radius:50%;background:#eef3f2;color:#1f3433;display:flex;align-items:center;justify-content:center;font-size:.7rem}
+.skip button.on{background:#e3efed;font-weight:600}.skip button.on .n{background:var(--btn);color:#fff}
+.hsgo{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.hsgo .c{width:60px;height:60px;border-radius:50%;background:var(--btn);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.hsgo .c svg{width:30px;height:30px}
+.hsgo .l{background:rgba(0,0,0,.65);color:#fff;font-family:var(--display);font-weight:600;font-size:.95rem;border-radius:8px;padding:3px 10px;white-space:nowrap}
+.scnav{position:fixed;z-index:5;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto;display:flex;gap:10px}
+.scnav button{flex:1;justify-content:center;min-height:56px}
+.scnav .prev{background:var(--surface);color:var(--fg);border-color:var(--line)}
+.scnav .spacer{flex:1}
+.trans{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  padding:calc(24px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.trans .bg{position:absolute;inset:-40px;background:#444 center/cover no-repeat;filter:blur(16px) brightness(.85)}
+.trans .card{position:relative;background:color-mix(in srgb,var(--surface) 94%,transparent);border-radius:24px;padding:26px 22px;width:min(100%,460px);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.trans .ico{width:96px;height:96px;border-radius:50%;background:var(--soft-bg);display:flex;align-items:center;justify-content:center;font-size:48px;line-height:1}
+.trans h2{margin:0;font-family:var(--display);font-weight:600;font-size:1.7rem}
+.trans p{margin:0;font-size:1.2rem;line-height:1.6}
+.trans .tnav{display:flex;gap:10px;width:100%}.trans .tnav button{flex:1;justify-content:center;min-height:60px;font-size:1.15rem}
+.trans .tnav .prev{background:var(--surface);color:var(--fg);border-color:var(--line)}
+.trans .back{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));z-index:1}
 .tag{font-family:var(--display);font-weight:600;background:#e9a23b;color:#3a2604;border-radius:10px;padding:6px 12px}
 </style>
 </head>
 <body>
 
 <!-- Adventures page: the first thing everyone sees -->
-<div class="home" id="menu">
+<!-- Login: shown first; the app opens once a family is signed in -->
+<div class="home" id="login">
+  <h1>Experience the World</h1>
+  <p>Explore real places with Max, so new places feel familiar.</p>
+  <button type="button" class="primary" id="googleBtn" hidden>Sign in with Google</button>
+  <label class="remember" for="remember" id="rememberRow" hidden><input type="checkbox" id="remember"> Keep me signed in on this device</label>
+  <button type="button" class="primary" id="loginSignOut" hidden>Sign out</button>
+  <p class="loginMsg" id="loginMsg">Loading…</p>
+</div>
+
+<!-- Voice setup: shown once to each family after their first sign-in, and from Grown-ups -->
+<div class="home" id="ob" hidden>
+  <div class="obv" id="ob1" hidden>
+    <h1>Make the app sound like you</h1>
+    <p>Many children find comfort in hearing a parent’s voice, so we thought we’d add the ability for parents to do voiceovers for navigation and exploration around the app, allowing young people to have a sense of familiarity in what might otherwise be a new world.</p>
+    <p>You can add your voice to everything your child explores in two ways:</p>
+    <div class="obcard"><p><b>Set up your voice</b>: make one short recording, about a minute, and we’ll use ElevenLabs to create voiceovers in your voice for every place, including new ones.</p></div>
+    <div class="obcard"><p><b>Record manually</b>: record each one yourself in <b>Grown-ups</b>, at the top of the screen.</p></div>
+    <button type="button" class="primary btn-wide" id="obSetup">Set up my voice</button>
+    <button type="button" class="btn-wide" id="obManual">Record manually</button>
+    <button type="button" class="linkbtn" id="obSkip">Skip for now</button>
+  </div>
+  <div class="obv" id="ob2" hidden>
+    <h1>Read this out loud</h1>
+    <p>On the next page there’s a short passage to read. It takes about two minutes.</p>
+    <div class="obcard" id="obLaptop" hidden style="border-color:var(--btn)"><b style="font-family:var(--display);font-weight:600;font-size:1.1rem">For the best voice, use your phone</b><p style="margin:0">It looks like you’re on a laptop or computer. A phone’s microphone gives a much more natural voice. You can still carry on here if you prefer.</p></div>
+    <div class="obcard"><b style="font-family:var(--display);font-weight:600;font-size:1.1rem">Before you begin</b>
+      <ul><li>Find a quiet room and turn off the TV or music</li><li><b>Record on your phone.</b> It gives a much more natural voice than a laptop</li><li>Hold your phone a couple of inches from your mouth</li><li>Read the way you’d read a story to your child: calm and warm</li><li>Keep the same pace all the way through. If you slip, just carry on</li><li>Scroll gently with one finger as you read</li></ul></div>
+    <button type="button" class="primary btn-wide" id="obBegin">Begin</button>
+    <button type="button" class="linkbtn" id="obBack2">Back</button>
+  </div>
+  <div class="obv obsplit" id="ob3" hidden>
+    <div class="obtop"><h2 id="obRecTitle">Read this out loud</h2><div class="obscript" id="obScript" tabindex="0"></div></div>
+    <div class="obbot">
+      <div id="obIdle" class="obbot" style="border:0;padding:0;flex:none">
+        <button type="button" class="recbtn" id="obMic" aria-label="Start recording"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+        <div class="timer">0:00</div><div class="hint">Tap to start recording · aim for about 2 minutes</div>
+        <button type="button" class="linkbtn" id="obBack3">Back</button>
+      </div>
+      <div id="obRecording" class="obbot" style="border:0;padding:0;flex:none;width:100%" hidden>
+        <canvas id="obWave" width="640" height="128" aria-hidden="true"></canvas>
+        <div class="timer" id="obTime">0:00</div>
+        <div class="mbar"><div class="pbar"><i id="obBar"></i></div><span class="mtick" style="left:25%"></span></div>
+        <div class="mlabels"><span style="left:25%;transform:translateX(-50%)">Min<br>0:30</span><span style="right:0;text-align:right">Best<br>2:00</span></div>
+        <div class="hint" id="obStage">Keep reading. At least 30 seconds is needed.</div>
+        <button type="button" class="recbtn" id="obStop" aria-label="Stop recording"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="#fff"/></svg></button><div class="hint">Tap to stop</div>
+      </div>
+      <div id="obReview" class="obbot" style="border:0;padding:0;flex:none;width:100%" hidden>
+        <div class="player" id="obPlayer"><button type="button" class="pp" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button><div class="pbar"><i></i></div><span class="ptime">0:00</span></div>
+        <div class="bar" style="width:100%"><button type="button" style="flex:1;justify-content:center" id="obAgain">Record again</button><button type="button" class="primary" style="flex:1;justify-content:center" id="obUse">Use this recording</button></div>
+      </div>
+      <p class="hint" id="obRecMsg"></p>
+    </div>
+  </div>
+  <div class="obv" id="ob4" hidden>
+    <h2>Before we create your voice</h2>
+    <div class="obcard">
+      <p>We’ll send your recording to <b>ElevenLabs</b>, a company that makes AI voices. They’ll create a copy of your voice that we only use to read this app’s words to your child.</p>
+      <p>Your voice and voiceovers are <b>private to your family’s account</b>. No other families can access them.</p>
+      <p>You can delete your voice at any time in Grown-ups.</p>
+    </div>
+    <label class="check" for="obAgree"><input type="checkbox" id="obAgree"> I agree to my voice being used to create voiceovers in this app</label>
+    <button type="button" class="primary btn-wide" id="obCreate" disabled>Create my voice</button>
+    <button type="button" class="linkbtn" id="obBack4">Back</button>
+    <p class="hint" id="obMsg"></p>
+  </div>
+  <div class="obv" id="ob5" hidden style="align-items:center;text-align:center">
+    <svg class="wglobe" viewBox="0 0 96 96" aria-hidden="true">
+      <defs><clipPath id="wclip"><circle cx="48" cy="48" r="28"/></clipPath></defs>
+      <circle cx="48" cy="48" r="28" fill="var(--soft-bg)" stroke="var(--btn)" stroke-width="3"/>
+      <g clip-path="url(#wclip)" fill="none" stroke="var(--btn)" stroke-width="2.5"><ellipse id="wm0" cx="48" cy="48" rx="11" ry="28"/><ellipse id="wm1" cx="48" cy="48" rx="11" ry="28"/><ellipse id="wm2" cx="48" cy="48" rx="11" ry="28"/></g>
+      <line x1="20" y1="48" x2="76" y2="48" stroke="var(--btn)" stroke-width="2.5"/>
+      <path d="M10 52 A40 14 0 0 0 86 52" fill="none" stroke="#185FA5" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M80 44 L87 52 L77 56" fill="none" stroke="#185FA5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2 id="obWaitTitle">Setting up your voice</h2>
+    <div id="obWaiting" style="display:flex;flex-direction:column;gap:12px;width:100%;align-items:center">
+      <p class="hint" id="obProgress" aria-live="polite">Uploading your recording</p>
+      <div class="wdots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="wbar" role="progressbar" aria-label="Setting up your voice" aria-valuemin="0" aria-valuemax="100" id="obWBarWrap"><i id="obWBar"></i></div>
+      <p class="hint" id="obLeft">About a minute left</p>
+      <p class="hint wslow" id="obSlow" hidden>This is taking longer than usual, but it’s still working.</p>
+      <p class="hint">Keep this page open.</p>
+    </div>
+    <div id="obErr" hidden style="display:flex;flex-direction:column;gap:12px;align-items:center">
+      <p id="obErrMsg"></p>
+      <button type="button" class="primary btn-wide" id="obRetry">Try again</button>
+    </div>
+  </div>
+  <div class="obv" id="ob6" hidden style="text-align:center">
+    <h2>Your voice is ready</h2>
+    <p class="hint">We’ve created voiceovers for every place.</p>
+    <div class="player" id="obSample"><button type="button" class="pp" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button><div class="pbar"><i></i></div><span class="ptime">Hear a sample</span></div>
+    <button type="button" class="primary btn-wide" id="obStart">Start exploring</button>
+  </div>
+</div>
+
+<div class="home" id="menu" hidden>
   <p>Max wants you to join him in his adventures. Tap on the adventures below to join him and experience the world with him.</p>
   <div class="advs" id="advs"></div>
+  <p class="hint" id="menuHint" hidden>To record manually, choose an adventure, then tap Grown-ups.</p>
 </div>
 
 <!-- Entry page for the chosen adventure -->
@@ -89,13 +281,43 @@ button.back svg{width:26px;height:26px}
     <button type="button" id="muteBtn" aria-pressed="false">Mute</button>
     <button type="button" id="grownBtn">Grown-ups</button>
     <button type="button" id="shareBtn" hidden>Share hotspots with Claude</button>
+    <button type="button" id="adminSignOut" hidden>Sign out</button>
+    <button type="button" id="entryEditBtn" hidden>Start page</button>
+    <button type="button" id="placeBtn" hidden>About this place</button>
+    <button type="button" id="editNextBtn" hidden>Screens after this place</button>
+    <button type="button" class="scpill" id="scPill" aria-haspopup="true" aria-expanded="false" hidden></button>
   </div>
   <div class="note" id="note">Tap a white ring to find out about it.</div>
 </div>
 <div class="panel" id="panel" hidden></div>
+<!-- shown if a photo still won't download after trying again -->
+<div class="loaderr" id="loadErr" hidden><p>This photo is taking a while to load. Check your internet, then tap Try again.</p><button type="button" class="primary" id="loadRetry">Try again</button></div>
+<!-- "Skip to a place": tap "2 of 3" to jump straight to any photo, without the screens in between -->
+<div class="skipbg" id="skipBg" hidden></div><div class="skip" id="skip" role="menu" hidden></div>
+<!-- Moving between photos in an adventure with more than one place (e.g. the airport) -->
+<div class="scnav" id="scnav" hidden><button type="button" class="prev" id="navPrev"></button><span class="spacer" id="navGap" hidden></span><button type="button" class="primary" id="navNext"></button></div>
+<!-- The screen between two places: what happens next, read by the parent -->
+<div class="trans" id="trans" hidden>
+  <div class="bg" id="transBg"></div>
+  <button type="button" class="back" id="transBack" aria-label="Back to adventures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7M8 12h13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="card">
+    <div class="ico" id="transIco" aria-hidden="true"></div>
+    <h2 id="transTitle"></h2>
+    <p id="transText"></p>
+    <div class="player" id="transPlayer"><button type="button" class="pp" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button><div class="pbar"><i></i></div><span class="ptime">Parent reads it</span></div>
+    <span class="state" id="transNoVoice" hidden>No parent recording yet.</span>
+    <div class="tnav"><button type="button" class="prev" id="transPrev">‹ Previous</button><button type="button" class="primary" id="transGo"></button></div>
+  </div>
+</div>
 <div class="picview" id="picview" hidden><img id="picImg" alt=""><button type="button" class="danger" id="picClose">Close</button></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
+<script src="firebase-config.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -114,30 +336,124 @@ const ADVENTURES=[
   ],
   sounds:{"example":"sounds/tills.mp3","smw3madit":"sounds/crowds.mp3","smw3m9joi":"sounds/menu.mp3"},
   pictures:{}},
- {id:'tube',label:'Max takes the underground train',image:'tube.jpg',store:'tubeHotspots.v1',
+ // Max takes the train: the station platform, then on the train (the train keeps its old id 'tube' so its saved hotspots and voiceovers stay)
+ {id:'train',label:'Max takes the underground train',
   title:'',
-  text:'Max is going to central London today and is going to take the tube. Tap through to explore what the inside of a London underground train looks like.',
+  text:'Max is going to central London today and is going to take the train. Tap through to explore what the inside of a London underground train looks like.',
+  scenes:[
+   {id:'train-station',name:'Station platform',image:'munich-station.jpg',
+    builtIn:[{"id":"go-next","go":"next","title":"","text":"","yaw":0,"pitch":-8}],
+    sounds:{"smww91w2r":"sounds/station-announcement.mp3","smww95c3c":"sounds/station-train-arrival.mp3"},
+    pictures:{"smww91w2r":{src:"pictures/train-sign.png",label:"Train information sign",alt:"A platform sign showing the next three trains: City Centre in 2 minutes, Riverside in 7 minutes, Old Town in 12 minutes"}}},
+   {id:'tube',name:'On the train',image:'tube.jpg',
   builtIn:[
+   {"id":"go-prev","go":"prev","title":"","text":"","yaw":0,"pitch":-8},
    {"id": "smwb17huz", "title": "Train doors", "text": "These are the train doors that open at each station where the train stops. Max likes to watch them open and close at each stop. He mimics them with his hands and goes \"boom\" when they close.", "yaw": 162.1, "pitch": -19.6},
    {"id": "smwb1mkol", "title": "Vents", "text": "These are air vents. They push fresh air into the train. They sometimes make a loud whoosh noise and a gust of wind comes in.", "yaw": 57.2, "pitch": 6.7},
    {"id": "smwb21gzh", "title": "People", "text": "There are lots of people on the London underground, especially during peak times when people may be getting to or from work.", "yaw": 32.5, "pitch": -25},
    {"id": "smwb22mqt", "title": "Train windows", "text": "Max enjoys looking out the train window because he can see the stations passing by really really really quickly.", "yaw": 77.8, "pitch": -28.9},
    {"id": "smwb2dkiz", "title": "Train map", "text": "This is the train map. It has the stops on this train ride.", "yaw": -39.1, "pitch": 18.5},
-   {"id": "smwb2jk0b", "title": "Adverts", "text": "The tube has lots of adverts from local businesses who want people to buy their products.", "yaw": -50.8, "pitch": -2.5},
+   {"id": "smwb2jk0b", "title": "Adverts", "text": "The train has lots of adverts from local businesses who want people to buy their products.", "yaw": -50.8, "pitch": -2.5},
    {"id": "smwb2k0cr", "title": "Lights", "text": "These are lights that keep it bright in the train when it goes underground.", "yaw": 35.2, "pitch": 25.7},
    {"id": "smwb2kfwb", "title": "Train", "text": "This is the train. It gets people from one place in the city to another. It sometimes gets loud as the train starts and speeds up. It can also get loud as it stops at a station. When the noise gets too loud Max can wear his headphones to help.", "yaw": 9.9, "pitch": 26.9}
   ],
   sounds:{"smwb17huz":"sounds/tube-doors.mp3","smwb21gzh":"sounds/tube-people.mp3","smwb2kfwb":"sounds/tube-train.mp3","smwb22mqt":"sounds/tube-windows.mp3"},
   // pictures: a hotspot's picture extra, shown full screen; label = its button
   pictures:{"smwb2dkiz":{src:"pictures/tube-map.png",label:"See the map",alt:"A simple train map with seven stops, from King's Cross St Pancras to Green Park"},
-            "smwb2jk0b":{src:"pictures/tube-advert.png",label:"See the advert",alt:"An advert for Sunny Orange Juice with big oranges"}}}
+            "smwb2jk0b":{src:"pictures/tube-advert.png",label:"See the advert",alt:"An advert for Sunny Orange Juice with big oranges"}}}]},
+ // An adventure with several places. Each place keeps its own hotspots (saved under its own id).
+ // screens = the screens shown, in order, when moving on from that place. Admins can add, change, reorder and delete them,
+ // rename a place, and change the words on its arrows and buttons (saved in adventures/<place id>: screens, place).
+ // Hotspots with go:'next' or go:'prev' are the green arrows that move between places.
+ {id:'airport',label:'Max goes to the airport',
+  title:'Come to the airport with Max',
+  text:'Max is flying from London Heathrow to Munich today and would like you to come with him. Tap the button below to join him at the airport.',
+  scenes:[
+   {id:'airport-checkin',name:'Check-in',image:'heathrow-checkin.jpg',
+    builtIn:[{"id":"go-next","go":"next","title":"","text":"","yaw":0,"pitch":-8}],
+    sounds:{"smwtj2cxl":"sounds/airport-checkin-queue.mp3","smwtiti43":"sounds/airport-self-checkin.mp3","smwtiv9tn":"sounds/airport-restaurant.mp3"},
+    pictures:{"smwtirp3r":{src:"pictures/flight-board.png",label:"Flight info board example",alt:"A departures board listing flights to Munich, Paris, Rome, Dublin and New York, with times and gates"},
+              "smwtiti43":{src:"pictures/checkin-screen.png",label:"Check in screen",alt:"A check-in screen: scan your passport, choose your seat, print your bag tag, and a Tap to start button"}},
+    screens:[{id:'next',icon:'🛂',title:'Security',text:'Next, we go through security. Max puts his bag and coat in a tray, and a grown-up checks them. Then we walk through a special doorway.'}]},
+   {id:'airport-departures',name:'Departures',image:'heathrow-departures.jpg',
+    builtIn:[{"id":"go-next","go":"next","title":"","text":"","yaw":-68,"pitch":-3},{"id":"go-prev","go":"prev","title":"","text":"","yaw":126,"pitch":-3}],
+    sounds:{"smwtoz7k5":"sounds/airport-announcement.mp3","smwtp1haz":"sounds/airport-departure-lounge.mp3","smwtoubmm":"sounds/airport-cafe.mp3","smwtov7id":"sounds/airport-chime.mp3","smww4k0x2":"sounds/airport-plane.mp3"},
+    pictures:{"smwtov7id":{src:"pictures/gate-sign.png",label:"Boarding gate sign example",alt:"A gate screen: Gate B12, to Munich, Boarding now"},
+              "smwtox28u":{src:"pictures/duty-free.png",label:"Example duty free shop front",alt:"A drawing of a shop called Travel Treats with bags, bottles, headphones and a laptop in the windows"}},
+    screens:[{id:'next',icon:'🚶',title:'The plane',text:'When our gate number shows on the screen, we walk to the plane. Max finds his seat and puts on his seatbelt.'},
+             {id:'flight',icon:'✈️',title:'The flight',text:'The plane goes up into the sky. Max looks out of the window at the clouds. After a while, the plane comes down gently and lands in Munich.'}]},
+   {id:'airport-baggage',name:'Arrivals and baggage claim',image:'munich-baggage.jpg',
+    builtIn:[{"id":"go-prev","go":"prev","title":"","text":"","yaw":0,"pitch":-3}],
+    sounds:{"smwtpuiqm":"sounds/airport-carousel.mp3","smwtq3tos":"sounds/airport-vending.mp3","smwtq5v2t":"sounds/airport-doors.mp3"},
+    pictures:{"smwtq2jpb":{src:"pictures/airport-tv.png",label:"Example airport TV screen",alt:"A screen saying Welcome to Munich, with arrows to the exit, taxis, trains and the information desk"},
+              "smwtq704r":{src:"pictures/airport-advert.png",label:"Example airport advert",alt:"A made-up advert for HelloHome SIM, phone data for your holiday"}}}
+  ]},
+ {id:'christmas-market',label:'Max goes to the Christmas market',image:'christmas-market.jpg',store:'christmasHotspots.v1',
+  title:'',
+  text:'Max is going to a Christmas market today. Tap through to explore it with him.',
+  builtIn:[],sounds:{"smx788diz":"sounds/xmas-clock.mp3","smx78qkvj":"sounds/xmas-music.mp3","smx78vih3":"sounds/xmas-crowd.mp3"},pictures:{}},
+ {id:'park',label:'Max goes to the park',image:'munich-park.jpg',store:'parkHotspots.v1',
+  title:'',
+  text:'Max is going to the park today. Tap through to explore it with him.',
+  builtIn:[],sounds:{"smx79ulkb":"sounds/park-river.mp3","smx79wbdy":"sounds/park-dog.mp3","smx79x250":"sounds/park-ambience.mp3","smx7a4rmx":"sounds/park-leaves.mp3"},pictures:{"smx7a4rmx":{src:"pictures/park-leaves.png",label:"Leaves to spot",alt:"Drawings of four leaves to spot in the park: oak, maple, horse chestnut and beech"},
+    "smx79wbdy":{src:"pictures/dog-sign.png",label:"Example park sign",alt:"A green park sign showing a person walking a dog, saying Please keep dogs on a lead"}}}
 ];
+// Every adventure is a list of places: most have one, the airport has three
+const scenesOf=t=>t.scenes||[t];
+let trip=null,sceneIdx=0;
 
 let cur=null,spots=[],BUILT_SOUNDS={},PICTURES={};
-// Hotspots edited in admin mode are saved on this device; otherwise the built-in ones are used.
-function loadSpots(a){let s=null;try{s=JSON.parse(localStorage.getItem(a.store))}catch(e){}
-  return (Array.isArray(s)&&s.length)?s:JSON.parse(JSON.stringify(a.builtIn))}
-const save=()=>{try{localStorage.setItem(cur.store,JSON.stringify(spots))}catch(e){}};
+// ---- Cloud (Firebase): fs = database (words, positions), st = storage (files) ----
+let fs=null,st=null;
+// Hotspots: everyone reads them from the shared database (adventures/<id>). If none are saved there yet, the built-in ones are used.
+function loadSpots(a){return JSON.parse(JSON.stringify(a.builtIn))}
+async function fetchSpots(a){if(!fs)return null;try{const d=await fs.collection('adventures').doc(a.id).get();
+  if(d.exists){const v=d.data();
+    if(Array.isArray(v.screens))a.screensSaved=v.screens;else if(v.next&&a.screens)a.screensSaved=a.screens.map((x,k)=>k?x:Object.assign({},x,v.next)); // words saved before screens became a list
+    if(v.place)a.placeSaved=v.place;}
+  if(d.exists&&Array.isArray(d.data().hotspots))return d.data().hotspots}catch(e){}return null}
+// The screens after a place: what an admin saved, or the built-in ones
+const screensOf=a=>a?(a.screensSaved||a.screens||[]):[];
+// A place's name and arrow words: what an admin saved, or the built-in name
+const placeOf=a=>Object.assign({name:a&&a.name||'',fwd:'',back:''},a&&a.placeSaved||{});
+// The voiceovers a place needs: its hotspots, plus the screens that follow it
+const voiceItems=(a,list)=>(list||[]).concat(screensOf(a).filter(x=>x.text).map(x=>({id:x.id,text:x.text})));
+// Only admins can save; the database's security rules enforce that, not just this page.
+async function save(){if(!fs||!cur)return false;
+  const clean=spots.map(x=>JSON.parse(JSON.stringify({id:x.id,title:x.title,text:x.text,yaw:x.yaw,pitch:x.pitch,go:x.go,picLabel:x.picLabel,soundUrl:x.soundUrl,soundPath:x.soundPath,picUrl:x.picUrl,picPath:x.picPath})));
+  try{await fs.collection('adventures').doc(cur.id).set({hotspots:clean,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:(auth&&auth.currentUser&&auth.currentUser.email)||''},{merge:true});return true}catch(e){return false}}
+// Files in storage. Each family's recordings live in their own folder: families/<their account id>/voice/<hotspot id>
+const uid=()=>auth&&auth.currentUser?auth.currentUser.uid:null;
+const voicePath=id=>uid()?'families/'+uid()+'/voice/'+id:null;
+const urlCache={};
+async function cloudUrl(path){if(!st||!path)return null;if(path in urlCache)return urlCache[path];
+  try{const u=await st.ref(path).getDownloadURL();urlCache[path]=u;return u}catch(e){urlCache[path]=null;return null}}
+function typeOf(f,kind){if(f.type)return f.type;const ext=(f.name||'').split('.').pop().toLowerCase();
+  const m={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg',webm:'audio/webm',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif'};
+  return m[ext]||(kind==='image'?'image/jpeg':'audio/mpeg')}
+async function upload(path,blob,kind){const snap=await st.ref(path).put(blob,{contentType:typeOf(blob,kind)});const u=await snap.ref.getDownloadURL();urlCache[path]=u;return u}
+async function removeFile(path){if(!st||!path)return;try{await st.ref(path).delete()}catch(e){}urlCache[path]=null}
+// Parent's voice for a hotspot: the cloud copy first, then any older recording saved only on this phone
+const autoPath=(id,adv)=>uid()?'families/'+uid()+'/auto/'+(adv||(cur&&cur.id))+'/'+id+'.mp3':null;
+// What plays for a hotspot: the parent's own recording first, then an older phone-only recording, then their automatic voice
+// A parent can choose the automatic voice for a place even when they've recorded it themselves (saved in families/<account>.plays)
+let famPlays={};
+const playsKey=id=>(cur&&cur.id)+'__'+id;
+async function voiceUrl(id){
+  if(famPlays[playsKey(id)]==='auto'&&voiceState.exists){const a=await cloudUrl(autoPath(id));if(a)return a}
+  const u=await cloudUrl(voicePath(id));if(u)return u;const b=await get('voice:'+id);if(b)return await toUrl(b);
+  return voiceState.exists?await cloudUrl(autoPath(id)):null}
+function setPlays(id,v){famPlays[playsKey(id)]=v;if(fs&&uid())fs.collection('families').doc(uid()).set({plays:{[playsKey(id)]:v}},{merge:true}).catch(()=>{})}
+// The family's cloned voice (a record the server keeps in voices/<account>)
+const voiceState={exists:false,loaded:false};
+async function loadVoiceState(){voiceState.loaded=false;voiceState.exists=false;if(!fs||!uid())return;
+  try{const d=await fs.collection('voices').doc(uid()).get();voiceState.exists=d.exists&&!!d.data().voiceId}catch(e){}voiceState.loaded=true}
+function forgetAuto(){Object.keys(urlCache).forEach(k=>{if(k.indexOf('/auto/')>0)delete urlCache[k]})}
+// Ask the server to make any missing or out-of-date voiceovers for an adventure (it skips ones that already match)
+async function ensureVoiceovers(a,list){if(!fns||!voiceState.exists||!list)return 0;
+  const items=list.filter(x=>x.text&&x.text.trim()).slice(0,60).map(x=>({adventure:a.id,id:x.id,text:x.text}));
+  if(!items.length)return 0;
+  try{const r=await fns.httpsCallable('generateVoiceovers')({items});if(r.data&&r.data.made)forgetAuto();return (r.data&&r.data.made)||0}catch(e){return 0}}
 
 // audio files live in this browser (IndexedDB)
 let db=null;
@@ -151,12 +467,19 @@ const SOUND_LIMIT=10; // seconds: sounds stop after this; the parent's voice pla
 const FADE=2; // seconds of fade-out before the limit
 const toUrl=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>r(null);fr.readAsDataURL(b)});
 function stop(){if(player){player.pause();player=null}syncCtl()}
-function syncCtl(){const c=$('ctl');if(!c)return;c.hidden=!player;const pp=$('cPlay');if(pp&&player)pp.textContent=player.paused?'Play':'Pause'}
-async function play(key){stop();const b=await get(key);let url=null;
-  if(b)url=await toUrl(b);else if(key.startsWith('sound:'))url=BUILT_SOUNDS[key.slice(6)]||null;
-  if(!url)return;
-  const a=new Audio(url);player=a;a.muted=muted;limit=key.startsWith('sound:')?SOUND_LIMIT:0;
-  a.addEventListener('timeupdate',()=>{if(limit&&a.currentTime>=limit){a.pause();syncCtl()}});
+function syncCtl(){const c=$('ctl');if(c){c.hidden=!player;const pp=$('cPlay');if(pp&&player)pp.textContent=player.paused?'Play':'Pause'}
+  const b=$('cPP');if(b&&player){const on=!player.paused;b.innerHTML=on?PAUSE_SVG:PLAY_SVG;b.setAttribute('aria-label',on?'Pause':'Play')}slotTime()}
+// Bar and time for the child's player. Sounds stop at the 10-second limit, so the bar fills to that point.
+function slotTime(){const bar=$('cBar');if(!bar||!player)return;const d=player.duration;let tot=isFinite(d)&&d>0?d:0;if(limit)tot=tot?Math.min(tot,limit):limit;
+  const t=Math.min(player.currentTime,tot||player.currentTime);bar.style.width=tot?Math.min(100,t/tot*100)+'%':'0';
+  $('cTime').textContent=fmt(t)+(tot?' / '+fmt(tot):'')}
+async function play(key){stop();let url=null;const id=key.slice(6);
+  if(key.startsWith('voice:'))url=await voiceUrl(id);
+  else if(key.startsWith('sound:')){const h=spots.find(x=>x.id===id);url=(h&&h.soundUrl)||BUILT_SOUNDS[id]||null}
+  if(!url)return;playUrl(url,key.startsWith('sound:'))}
+function playUrl(url,isSound){stop();
+  const a=new Audio(url);player=a;a.muted=muted;limit=isSound?SOUND_LIMIT:0;
+  a.addEventListener('timeupdate',()=>{if(limit&&a.currentTime>=limit){a.pause();syncCtl()}if(player===a)slotTime()});a.addEventListener('loadedmetadata',()=>{if(player===a)slotTime()});
   const fade=()=>{if(player!==a)return;if(limit){const left=limit-a.currentTime;a.volume=Math.max(0,Math.min(1,left/FADE));if(left<=0&&!a.paused){a.pause()}}if(!a.paused)requestAnimationFrame(fade)};
   a.addEventListener('play',()=>requestAnimationFrame(fade));
   a.addEventListener('ended',syncCtl);a.addEventListener('pause',syncCtl);a.addEventListener('play',syncCtl);
@@ -168,131 +491,618 @@ $('muteBtn').onclick=()=>{muted=!muted;$('muteBtn').setAttribute('aria-pressed',
 // Modes: child (default), parent (via Grown-ups button), admin (separate link ending #admin)
 const editing=location.hash==='#admin';
 window.addEventListener('hashchange',()=>location.reload());
-if(editing){$('adminTag').hidden=false;$('shareBtn').hidden=false;$('grownBtn').hidden=true;
+if(editing){$('adminTag').hidden=false;$('shareBtn').hidden=false;$('adminSignOut').hidden=false;$('grownBtn').hidden=true;
   $('note').textContent='Tap anywhere on the photo to add a hotspot. Tap a ring to change it.'}
+
+// ---- Login (Firebase Authentication, Google sign-in) ----
+const ADMINS=['umangrajdev@gmail.com','zebop.trial@gmail.com'];
+let auth=null;
+let fns=null;
+try{firebase.initializeApp(window.FIREBASE_CONFIG);auth=firebase.auth();fs=firebase.firestore();st=firebase.storage();fns=firebase.app().functions('europe-west2')}catch(e){}
+function loginScreen(msg,showSignOut){
+  if(cur||!$('menu').hidden)showMenu();
+  $('menu').hidden=true;$('login').hidden=false;
+  $('googleBtn').hidden=!!showSignOut;$('rememberRow').hidden=!!showSignOut;$('loginSignOut').hidden=!showSignOut;
+  $('loginMsg').textContent=msg||'';
+  if(!showSignOut)applyRemember();
+}
+// "Keep me signed in": ticked = stays signed in on this device; unticked = signed out when the browser closes
+function applyRemember(){if(!auth)return;const P=firebase.auth.Auth.Persistence;auth.setPersistence($('remember').checked?P.LOCAL:P.SESSION).catch(()=>{})}
+$('remember').addEventListener('change',applyRemember);
+function signOut(){closeOnboarding(true);voiceState.exists=false;Object.keys(urlCache).forEach(k=>delete urlCache[k]);if(auth)auth.signOut().catch(()=>{})}
+$('loginSignOut').onclick=signOut;$('adminSignOut').onclick=signOut;
+$('googleBtn').onclick=()=>{
+  if(!auth)return;
+  const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
+  $('loginMsg').textContent='';
+  auth.signInWithPopup(provider).catch(e=>{
+    const c=e&&e.code||'';
+    if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return auth.signInWithRedirect(provider);
+    if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
+    $('loginMsg').textContent='Sign-in didn\u2019t work. Please try again.';
+  });
+};
+if(!auth){loginScreen('The app couldn\u2019t connect. Check your internet connection and refresh the page.',false);$('googleBtn').hidden=true;$('rememberRow').hidden=true}
+else auth.onAuthStateChanged(u=>{
+  if(!u){loginScreen('',false);return}
+  if(editing&&!ADMINS.includes((u.email||'').toLowerCase())){loginScreen('This Google account can\u2019t use admin mode.',true);return}
+  $('login').hidden=true;
+  loadVoiceState();
+  if(editing){if(!cur)$('menu').hidden=false;return}
+  familyDoc().then(f=>{famPlays=(f&&f.plays)||{};if(cur)return;if(f.onboarded)$('menu').hidden=false;else openOnboarding(1)});
+});
+
+// ---- Family settings: families/<account> (e.g. whether they've seen the welcome screen) ----
+async function familyDoc(){if(!fs||!uid())return {};try{const d=await fs.collection('families').doc(uid()).get();return d.exists?d.data():{}}catch(e){return {}}}
+function markOnboarded(){if(fs&&uid())fs.collection('families').doc(uid()).set({onboarded:true},{merge:true}).catch(()=>{})}
 
 // ---- Navigation: adventures page -> entry page -> 360 scene ----
 let viewer=null;
-function cfg(s){return{id:s.id,yaw:s.yaw,pitch:s.pitch,cssClass:'hs',createTooltipFunc:d=>{d.dataset.spot=s.id;d.setAttribute('aria-label',s.title)}}}
-function redraw(){if(!viewer)return;(viewer.getConfig().hotSpots||[]).map(h=>h.id).forEach(id=>viewer.removeHotSpot(id));spots.forEach(s=>viewer.addHotSpot(cfg(s)))}
-function loadScene(a){
+const ARROW_UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROW_DOWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const placeName=i=>{const sc=trip?scenesOf(trip)[i]:null;return sc?placeOf(sc).name:''};
+// Moving between places always says Previous and Next, so it's the same everywhere
+function goText(dir){return dir==='next'?'Next':'Previous'}
+function goLabel(s){return goText(s.go)}
+function cfg(s){
+  if(s.go)return{id:s.id,yaw:s.yaw,pitch:s.pitch,cssClass:'hsgo',createTooltipFunc:d=>{d.dataset.spot=s.id;const l=goLabel(s);
+    d.innerHTML='<span class="c">'+(s.go==='next'?ARROW_UP:ARROW_DOWN)+'</span>'+(l?'<span class="l">'+esc(l)+'</span>':'');d.setAttribute('aria-label',l||'Move')}};
+  return{id:s.id,yaw:s.yaw,pitch:s.pitch,cssClass:'hs',createTooltipFunc:d=>{d.dataset.spot=s.id;d.setAttribute('aria-label',s.title)}}}
+function redraw(){if(!viewer)return;
+  // if the photo is still loading, redraw once it has loaded
+  if(!viewer.isLoaded()){const v=viewer;if(!v.__waiting){v.__waiting=true;v.on('load',()=>{v.__waiting=false;if(v===viewer)redraw()})}return}
+  (viewer.getConfig().hotSpots||[]).map(h=>h.id).forEach(id=>viewer.removeHotSpot(id));spots.forEach(s=>viewer.addHotSpot(cfg(s)))}
+// Load a place's photo. Big photos can fail to download on a weak connection, so try again a few times
+// before showing a friendly message with a Try again button.
+function loadScene(a,tries){tries=tries||0;$('loadErr').hidden=true;
   if(viewer){try{viewer.destroy()}catch(e){}viewer=null}
-  viewer=pannellum.viewer('pano',{type:'equirectangular',panorama:a.image,autoLoad:true,showControls:false,hfov:50,minHfov:50,maxHfov:100,hotSpots:spots.map(cfg)});
+  // Starting zoom fits the screen shape: on a tall phone it stays about 50 as before, on a wide laptop it opens zoomed out (up to 100) so it shows the same height of view
+  const pv=$('pano'),asp=pv.clientWidth/Math.max(1,pv.clientHeight),startHfov=Math.max(50,Math.min(100,Math.round(2*Math.atan(asp)*180/Math.PI)));
+  const v=pannellum.viewer('pano',{type:'equirectangular',panorama:a.image,autoLoad:true,showControls:false,hfov:startHfov,minHfov:50,maxHfov:100,hotSpots:spots.map(cfg)});
+  viewer=v;
+  v.on('error',()=>{if(viewer!==v||cur!==a)return;
+    if(tries<2){setTimeout(()=>{if(viewer===v&&cur===a)loadScene(a,tries+1)},1500*(tries+1));return}
+    $('loadErr').hidden=false;$('loadRetry').onclick=()=>loadScene(a,0)});
 }
-function pick(a){
+// Show one place of the current adventure
+function setScene(i){
+  const a=scenesOf(trip)[i];sceneIdx=i;
   cur=a;spots=loadSpots(a);BUILT_SOUNDS=a.sounds||{};PICTURES=a.pictures||{};
-  loadScene(a); // starts loading the photo while the entry page is read
-  $('menu').hidden=true;
-  if(editing){$('top').hidden=false;return}
-  $('entryTitle').textContent=a.title;$('entryTitle').hidden=!a.title;
-  $('entryText').textContent=a.text;$('entry').hidden=false;
+  loadScene(a);
+  fetchSpots(a).then(h=>{if(h&&cur===a){spots=h;redraw()}if(cur===a)ensureVoiceovers(a,voiceItems(a,h||spots))});
+  syncNav();
 }
+// The start page words: an admin's saved words (adventures/<adventure id>.entry), or the built-in ones
+const entryOf=a=>Object.assign({title:a.title||'',text:a.text||''},a.entrySaved||{});
+function showEntry(a){const e=entryOf(a);$('entryTitle').textContent=e.title;$('entryTitle').hidden=!e.title;$('entryText').textContent=e.text}
+function fetchEntry(a){if(!fs)return Promise.resolve();return fs.collection('adventures').doc(a.id).get().then(d=>{if(d.exists&&d.data().entry)a.entrySaved=d.data().entry}).catch(()=>{})}
+function pick(a){
+  trip=a;setScene(0); // starts loading the photo while the entry page is read
+  fetchEntry(a).then(()=>{if(trip===a)showEntry(a)});
+  // the other places' names and screens, so buttons and arrows use the admin's words
+  scenesOf(a).slice(1).forEach(sc=>fetchSpots(sc).then(()=>{if(trip===a){syncNav();redraw()}}));
+  $('menu').hidden=true;
+  if(editing){$('top').hidden=false;syncNav();return}
+  showEntry(a);$('entry').hidden=false;syncNav();
+}
+// The "1 of 3" label and the back / next buttons, for adventures with more than one place
+function syncNav(){const n=trip?scenesOf(trip).length:1,multi=n>1;
+  const showing=multi&&cur&&$('entry').hidden&&!$('top').hidden&&$('panel').hidden&&$('trans').hidden;
+  if(!multi||$('top').hidden)closeSkip();$('scPill').hidden=!multi;$('scPill').textContent=multi?(sceneIdx+1)+' of '+n+($('skip').hidden?' ▾':' ▴'):'';
+  $('scnav').hidden=!showing;
+  $('editNextBtn').hidden=!(editing&&multi&&cur&&sceneIdx<n-1);$('placeBtn').hidden=!(editing&&multi&&cur);$('entryEditBtn').hidden=!(editing&&cur&&sceneIdx===0);
+  if(!multi)return;
+  const hasPrev=sceneIdx>0,hasNext=sceneIdx<n-1;
+  // with only one button, a gap keeps back on the left and next on the right
+  $('navPrev').hidden=!hasPrev;$('navNext').hidden=!hasNext;$('navGap').hidden=hasPrev===hasNext;
+  if(hasPrev)$('navPrev').textContent='‹ Previous';
+  if(hasNext)$('navNext').textContent='Next ›';
+}
+function goPrev(){if(!trip||sceneIdx<=0)return;closePanel();setScene(sceneIdx-1)}
+// Moving on shows the screen between places first (if there is one), then the next place
+function goNext(){if(!trip||sceneIdx>=scenesOf(trip).length-1)return;closePanel();
+  if(!screensOf(cur).length){setScene(sceneIdx+1);return}showTrans(0)}
+// Screen k of the screens after this place. "Go on" moves to the next screen; the last one goes to the next place.
+let transK=0;
+async function showTrans(k){stop();transPlayer.stop();transK=k;
+  const list=screensOf(cur),n=list[k],nx=scenesOf(trip)[sceneIdx+1],last=k>=list.length-1;
+  $('transBg').style.backgroundImage='url("'+nx.image+'")';
+  $('transIco').textContent=n.icon||'';$('transIco').hidden=!n.icon;
+  $('transTitle').textContent=n.title||'';$('transText').textContent=n.text||'';
+  $('transGo').textContent='Next ›';
+  $('top').hidden=true;$('trans').hidden=false;syncNav();
+  $('transPlayer').hidden=true;$('transNoVoice').hidden=true;
+  const u=await voiceUrl(n.id);if(transK!==k)return;transPlayer.load(u);$('transPlayer').hidden=!u;$('transNoVoice').hidden=!!u;
+  $('transGo').focus({preventScroll:true});
+}
+function hideTrans(){transPlayer.stop();$('trans').hidden=true;$('top').hidden=false}
+$('transGo').onclick=()=>{if(transK<screensOf(cur).length-1){showTrans(transK+1);return}hideTrans();setScene(sceneIdx+1)};
+// Previous: the screen before, or back to the place from the first screen. The corner arrow leaves the adventure.
+$('transPrev').onclick=()=>{if(transK>0){showTrans(transK-1);return}hideTrans();syncNav()};
+$('transBack').onclick=()=>{hideTrans();showMenu()};
+// "Skip to a place": every place in order, where you are highlighted. Goes straight to the photo, skipping the screens in between.
+function openSkip(){if(!trip)return;const list=scenesOf(trip),box=$('skip');box.innerHTML='<div class="mh">Skip to a place</div>';
+  list.forEach((sc,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');if(i===sceneIdx)b.className='on';
+    const nm=placeOf(sc).name||sc.name||('Place '+(i+1));
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span></span>';b.lastChild.textContent=nm+(i===sceneIdx?' · here':'');
+    b.onclick=()=>{closeSkip();if(i!==sceneIdx){closePanel();setScene(i)}};box.appendChild(b)});
+  box.hidden=false;$('skipBg').hidden=false;$('scPill').setAttribute('aria-expanded','true');$('scPill').textContent=(sceneIdx+1)+' of '+list.length+' ▴'}
+function closeSkip(){if($('skip').hidden)return;$('skip').hidden=true;$('skipBg').hidden=true;$('scPill').setAttribute('aria-expanded','false');
+  if(trip)$('scPill').textContent=(sceneIdx+1)+' of '+scenesOf(trip).length+' ▾'}
+$('scPill').onclick=()=>{$('skip').hidden?openSkip():closeSkip()};$('skipBg').onclick=closeSkip;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSkip()});
+$('navPrev').onclick=goPrev;$('navNext').onclick=goNext;
 function showMenu(){
-  closePanel();$('top').hidden=true;$('entry').hidden=true;$('menu').hidden=false;
+  $('loadErr').hidden=true;closePanel();if(!$('trans').hidden)hideTrans();$('top').hidden=true;$('entry').hidden=true;$('menu').hidden=false;
   if(viewer){try{viewer.destroy()}catch(e){}viewer=null}
-  cur=null;
+  cur=null;trip=null;sceneIdx=0;syncNav();
 }
 $('advs').innerHTML=ADVENTURES.map((a,i)=>'<button type="button" class="primary" id="adv'+i+'">'+esc(a.label)+'</button>').join('');
 ADVENTURES.forEach((a,i)=>{$('adv'+i).onclick=()=>pick(a)});
-$('enterBtn').onclick=()=>{$('entry').hidden=true;$('top').hidden=false};
+$('enterBtn').onclick=()=>{$('entry').hidden=true;$('top').hidden=false;syncNav()};
 $('picClose').onclick=()=>{$('picview').hidden=true};
 $('entryBack').onclick=showMenu;$('sceneBack').onclick=showMenu;
 
 $('shareBtn').onclick=()=>{
-  const txt=JSON.stringify({adventure:cur.id,hotspots:spots.map(({id,title,text,yaw,pitch,picLabel})=>({id,title,text,yaw,pitch,picLabel}))},null,1);
-  const show=msg=>{$('panel').innerHTML='<h2>Share hotspots with Claude</h2><p>'+msg+'</p><textarea id="shareBox" readonly style="min-height:160px"></textarea><div class="bar"><button type="button" id="shareClose">Close</button></div>';
+  const multi=trip&&trip.scenes;
+  const txt=JSON.stringify(Object.assign({adventure:cur.id},multi?{startPage:entryOf(trip),place:placeOf(cur),screensAfter:screensOf(cur)}:{startPage:entryOf(trip)},
+    {hotspots:spots.map(({id,title,text,yaw,pitch,picLabel,go,soundUrl})=>({id,title,text,yaw,pitch,picLabel,go,hasOwnSound:soundUrl?true:undefined}))}),null,1);
+  const show=msg=>{$('panel').innerHTML='<h2>Share hotspots with Claude</h2><p>'+msg+'</p><textarea id="shareBox" readonly style="min-height:160px"></textarea><div class="bar"><button type="button" class="danger" id="shareClose">Close</button></div>';
     $('panel').hidden=false;$('shareBox').value=txt;$('shareClose').onclick=closePanel;return $('shareBox')};
   const fallback=()=>{const b=show('Press and hold the text below, choose Select all, then Copy, and paste it into the chat with Claude.');b.focus();b.select()};
   try{navigator.clipboard.writeText(txt).then(()=>show('Copied. Paste it into the chat with Claude.'),fallback)}catch(e){fallback()}};
 $('grownBtn').onclick=()=>openParent();
+// Admin: the start page words for an adventure with several places
+$('entryEditBtn').onclick=()=>{if(!trip)return;const t=trip,e=entryOf(t);
+  $('panel').innerHTML='<h2>Start page</h2><p class="hint" style="text-align:left">Shown before the first photo, with the Enter button.</p>'+
+    '<label for="eTitle">Title<input type="text" id="eTitle" value="'+esc(e.title)+'"></label>'+
+    '<label for="eText">What it says<textarea id="eText">'+esc(e.text)+'</textarea></label>'+
+    '<div class="bar"><button type="button" class="primary" id="eSave">Save</button><button type="button" class="danger" id="eCancel">Cancel</button></div><span class="state" id="eMsg"></span>';
+  $('panel').hidden=false;syncNav();$('eCancel').onclick=closePanel;
+  $('eSave').onclick=async()=>{const v={title:$('eTitle').value.trim(),text:$('eText').value.trim()};if(!v.text){$('eText').focus();return}
+    $('eMsg').textContent='Saving…';$('eSave').disabled=true;
+    try{await fs.collection('adventures').doc(t.id).set({entry:v},{merge:true});t.entrySaved=v;closePanel()}
+    catch(err){$('eMsg').textContent='Couldn’t save. Check you’re signed in as an admin, then try again.';$('eSave').disabled=false}}};
+// Admin: a place's name and arrow words
+$('placeBtn').onclick=()=>{if(!cur)return;const a=cur,pl=placeOf(a),n=scenesOf(trip).length;
+  $('panel').innerHTML='<h2>About this place</h2>'+
+    '<label for="plName">Place name<input type="text" id="plName" value="'+esc(pl.name)+'"></label>'+
+    '<p class="hint" style="text-align:left">Used in Grown-ups and admin. The buttons always say Previous and Next.</p>'+
+    '<div class="bar"><button type="button" class="primary" id="plSave">Save</button><button type="button" class="danger" id="plCancel">Cancel</button></div><span class="state" id="plMsg"></span>';
+  $('panel').hidden=false;syncNav();$('plCancel').onclick=closePanel;
+  $('plSave').onclick=async()=>{const v={name:$('plName').value.trim()};
+    if(!v.name){$('plName').focus();return}
+    $('plMsg').textContent='Saving…';$('plSave').disabled=true;
+    try{await fs.collection('adventures').doc(a.id).set({place:v},{merge:true});a.placeSaved=v;closePanel();redraw()}
+    catch(e){$('plMsg').textContent='Couldn’t save. Check you’re signed in as an admin, then try again.';$('plSave').disabled=false}}};
+// Admin: the screens after a place, in order
+$('editNextBtn').onclick=()=>screensPanel();
+function screensPanel(msg){if(!cur)return;const a=cur,list=screensOf(a).map(x=>Object.assign({},x));
+  $('panel').classList.add('list');$('top').hidden=true;
+  $('panel').innerHTML='<h2>Screens after '+esc(placeOf(a).name.toLowerCase())+'</h2>'+
+    (list.length?'':'<p style="font-size:1rem">No screens yet. The child goes straight to '+esc(placeName(sceneIdx+1).toLowerCase())+'.</p>')+
+    list.map((x,i)=>'<div class="vrow"><div class="vhead"><h3>'+(i+1)+' · '+esc((x.icon?x.icon+' ':'')+(x.title||''))+'</h3><span class="bar">'+
+      '<button type="button" id="su'+i+'" aria-label="Move up"'+(i?'':' disabled')+'>↑</button><button type="button" id="sd'+i+'" aria-label="Move down"'+(i<list.length-1?'':' disabled')+'>↓</button></span></div>'+
+      '<p class="words">'+esc(x.text||'')+'</p><div class="bar"><button type="button" id="se'+i+'">Edit</button><button type="button" class="remove" id="sx'+i+'">Delete</button></div></div>').join('')+
+    '<div class="bar"><button type="button" id="sAdd">+ Add a screen</button></div>'+
+    '<div class="bar"><button type="button" class="danger" id="sClose">Close</button></div><span class="state" id="sMsg">'+esc(msg||'')+'</span>';
+  $('panel').hidden=false;syncNav();$('sClose').onclick=closePanel;
+  const store=async next=>{$('sMsg').textContent='Saving…';
+    try{await fs.collection('adventures').doc(a.id).set({screens:next},{merge:true});a.screensSaved=next;screensPanel('Saved')}
+    catch(e){$('sMsg').textContent='Couldn’t save. Check you’re signed in as an admin, then try again.'}};
+  list.forEach((x,i)=>{
+    $('su'+i).onclick=()=>{const n=list.slice();[n[i-1],n[i]]=[n[i],n[i-1]];store(n)};
+    $('sd'+i).onclick=()=>{const n=list.slice();[n[i+1],n[i]]=[n[i],n[i+1]];store(n)};
+    $('se'+i).onclick=()=>screenForm(list,i,store);
+    $('sx'+i).onclick=()=>{if(confirmRow(i))store(list.filter((_,k)=>k!==i))}});
+  $('sAdd').onclick=()=>screenForm(list,-1,store);
+  // delete asks once, in the row, before removing
+  function confirmRow(i){const b=$('sx'+i);if(b.dataset.sure)return true;b.dataset.sure='1';b.textContent='Tap again to delete';return false}
+}
+function screenForm(list,i,store){const x=i>=0?list[i]:{id:'s'+Date.now().toString(36),icon:'',title:'',text:''};
+  $('panel').innerHTML='<h2>'+(i>=0?'Change screen':'New screen')+'</h2>'+
+    '<label for="sIcon">Icon (one emoji, optional)<input type="text" id="sIcon" value="'+esc(x.icon||'')+'" maxlength="4"></label>'+
+    '<label for="sTitle">Title<input type="text" id="sTitle" value="'+esc(x.title||'')+'"></label>'+
+    '<label for="sText">What it says<textarea id="sText">'+esc(x.text||'')+'</textarea></label>'+
+
+    '<div class="bar"><button type="button" class="primary" id="sSave">Save</button><button type="button" class="danger" id="sCancel">Cancel</button></div><span class="state" id="sMsg"></span>';
+  $('sCancel').onclick=()=>screensPanel();
+  $('sSave').onclick=()=>{const v={id:x.id,icon:$('sIcon').value.trim(),title:$('sTitle').value.trim(),text:$('sText').value.trim()};
+    if(!v.title){$('sTitle').focus();return}
+    store(i>=0?list.map((y,k)=>k===i?v:y):list.concat([v]))};
+  $('sTitle').focus({preventScroll:true});
+}
 
 // tap detection (works for touch and mouse; ignores drags)
 let down=null;const el=$('pano');
 el.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY}},true);
 el.addEventListener('pointerup',e=>{if(!down||!viewer)return;const m=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(m>10)return;
   const hit=e.target.closest&&e.target.closest('[data-spot]');
-  if(hit){const s=spots.find(x=>x.id===hit.dataset.spot);if(s)(editing?editSpot(s):showSpot(s));return}
+  if(hit){const s=spots.find(x=>x.id===hit.dataset.spot);if(!s)return;
+    if(editing){editSpot(s);return}
+    if(s.go){s.go==='next'?goNext():goPrev();return}
+    showSpot(s);return}
   if(editing){const [p,y]=viewer.mouseEventToCoords({clientX:e.clientX,clientY:e.clientY});editSpot(null,{pitch:+p.toFixed(1),yaw:+y.toFixed(1)})}},true);
 
-function closePanel(){if(rec){try{rec.r.stop()}catch(e){}}stop();$('panel').hidden=true;$('panel').classList.remove('list');$('panel').innerHTML='';if(cur&&$('entry').hidden)$('top').hidden=false}
+function closePanel(){if(rec){try{rec.r.stop()}catch(e){}}stop();obPlayers.forEach(x=>x.stop());Object.keys(takes).forEach(k=>{URL.revokeObjectURL(takes[k].url);delete takes[k]});$('panel').hidden=true;$('panel').classList.remove('list');$('panel').innerHTML='';if(cur&&$('entry').hidden&&$('trans').hidden)$('top').hidden=false;syncNav()}
 
 // In-app recording (needs microphone access; the Claude app blocks it, a normal website allows it)
-let rec=null;
-async function toggleRec(i,k,refresh){
-  const btn=$('pr'+i),st=$('ps'+i);
+let rec=null;const takes={}; // unsaved new recordings, by row
+// Show or hide the Listen / Save / Discard buttons for a new, unsaved recording
+function showTake(i,on){if(!$('pr'+i))return;const rb=$('pr'+i);rb.classList.remove('danger');rb.classList.toggle('primary',!on);['pl','pk','pd'].forEach(k=>$(k+i).hidden=!on);['pp','px'].forEach(k=>{$(k+i).hidden=on})}
+// Recording quality. For setting up the cloned voice we switch off the browser's video-call processing
+// (echo cancelling, noise removal, volume levelling), which flattens a voice, and record at a higher quality.
+async function getMic(raw){
+  const c=raw?{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}:true;
+  try{return await navigator.mediaDevices.getUserMedia({audio:c})}catch(e){if(raw&&e&&e.name==='OverconstrainedError')return await navigator.mediaDevices.getUserMedia({audio:true});throw e}}
+function newRecorder(stream){
+  const types=['audio/webm;codecs=opus','audio/mp4','audio/webm'];
+  const t=window.MediaRecorder&&MediaRecorder.isTypeSupported?types.find(x=>MediaRecorder.isTypeSupported(x)):null;
+  try{return new MediaRecorder(stream,Object.assign({audioBitsPerSecond:128000},t?{mimeType:t}:{}))}catch(e){return new MediaRecorder(stream)}}
+async function toggleRec(i,id,refresh){
+  const btn=$('pr'+i),st0=$('ps'+i);
   if(rec&&rec.i===i){rec.r.stop();return}
-  if(rec){st.textContent='Finish the other recording first';return}
+  if(rec){st0.textContent='Finish the other recording first';return}
   stop();
   let stream;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
-  catch(e){st.textContent='Recording isn’t available here. It will work once the app is on its own website.';return}
+  catch(e){st0.textContent='The microphone isn’t available. Check the browser allowed it.';return}
   const chunks=[];let r;
-  try{r=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());st.textContent='This phone can’t record here.';return}
-  const t0=Date.now();const tick=setInterval(()=>{st.textContent='Recording… '+Math.floor((Date.now()-t0)/1000)+'s'},250);
+  try{r=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());st0.textContent='This phone can’t record here.';return}
+  const t0=Date.now();const tick=setInterval(()=>{st0.textContent='Recording… '+Math.floor((Date.now()-t0)/1000)+'s'},250);
   r.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  r.onstop=async()=>{clearInterval(tick);stream.getTracks().forEach(t=>t.stop());rec=null;btn.textContent='Record again';
-    const blob=new Blob(chunks,{type:r.mimeType||'audio/webm'});
-    const ok=blob.size&&await put(k,blob);if(!ok)st.textContent='Could not save on this phone';else refresh()};
-  rec={i,r};r.start();btn.textContent='Stop';st.textContent='Recording… 0s';
+  r.onstop=()=>{clearInterval(tick);stream.getTracks().forEach(t=>t.stop());rec=null;if(!document.body.contains(btn))return;btn.classList.remove('danger');btn.textContent='Record again';
+    const blob=new Blob(chunks,{type:(r.mimeType||'audio/webm').split(';')[0]});
+    if(!blob.size){btn.classList.add('primary');st0.textContent='Nothing was recorded. Try again.';return}
+    takes[i]={blob,url:URL.createObjectURL(blob)};showTake(i,true);st0.textContent='New recording, not saved yet'};
+  rec={i,r};r.start();btn.textContent='Stop';btn.classList.remove('primary');btn.classList.add('danger');st0.textContent='Recording… 0s';
+}
+function clearTake(i){if(takes[i]){URL.revokeObjectURL(takes[i].url);delete takes[i]}if($('pl'+i))showTake(i,false)}
+// Upload a parent's recording to their family's private folder
+async function saveVoice(id,blob,statusEl,refresh){
+  if(!blob||!blob.size)return;
+  const path=voicePath(id);if(!path||!st){statusEl.textContent='Please sign in again, then try.';return}
+  statusEl.textContent='Saving…';
+  try{await upload(path,blob,'audio');await del('voice:'+id);refresh();return true}
+  catch(e){statusEl.textContent='Couldn’t save. Check your internet and try again.';return false}
 }
 // Parent mode: a list of every hotspot's words in this adventure, with the parent's recording for each
+const MIC_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const STOP_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="#fff"/></svg>';
+const playerHtml=(id,x)=>'<div class="bar" style="flex-wrap:nowrap"><div class="player" id="'+id+'"><button type="button" class="pp" aria-label="Play">'+PLAY_SVG+'</button><div class="pbar"><i></i></div><span class="ptime">Play</span></div>'+(x?'<button type="button" class="xbtn" id="'+x+'" aria-label="Delete your recording">×</button>':'')+'</div>';
+// Grown-ups: the voice card, then one card per place. Each place plays the automatic voice unless the parent records their own.
 async function openParent(){
   stop();const p=$('panel');p.classList.add('list');$('top').hidden=true;
-  p.innerHTML='<div class="bar"><h2 style="flex:1">Record your voice</h2><button type="button" id="parentDone">Back to child view</button></div>'+
-    '<p style="font-size:1rem">Tap Record, read the words out loud, then tap Stop. You can play it back and record again.</p>'+
-    (spots.length?'':'<p style="font-size:1rem">There are no hotspots in this adventure yet.</p>')+
-    spots.map((s,i)=>'<div class="line"><h3>'+esc(s.title)+'</h3><p>'+esc(s.text)+'</p><div class="bar">'+
-      '<button type="button" class="primary" id="pr'+i+'">Record</button>'+
-      '<label class="filebtn" for="pv'+i+'">Add a file<input class="vh" type="file" id="pv'+i+'" accept="audio/*"></label>'+
-      '<button type="button" id="pp'+i+'">Play</button><button type="button" id="px'+i+'">Remove</button><span class="state" id="ps'+i+'"></span></div></div>').join('')+
-    '<div class="bar" id="ctl" hidden><button type="button" id="cPlay">Pause</button><button type="button" id="cReplay">Replay</button></div>';
-  p.hidden=false;$('parentDone').onclick=closePanel;$('cPlay').onclick=togglePlay;$('cReplay').onclick=replay;
-  spots.forEach((s,i)=>{const k='voice:'+s.id;
-    const refresh=async()=>{const has=!!(await get(k));$('ps'+i).textContent=has?'Added':'Not recorded yet';$('pp'+i).disabled=!has;$('px'+i).disabled=!has};refresh();
-    $('pv'+i).addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const ok=await put(k,f);if(!ok)$('ps'+i).textContent='Could not save on this phone';else refresh()});
-    $('pr'+i).onclick=()=>toggleRec(i,k,refresh);
-    $('pp'+i).onclick=()=>play(k);$('px'+i).onclick=async()=>{stop();await del(k);refresh()}});
+  if(!voiceState.loaded)await loadVoiceState();
+  const name=(cur&&cur.name&&trip&&trip.scenes?(WAIT_NAMES[trip.id]||trip.label)+': '+cur.name.toLowerCase():'')||(cur&&WAIT_NAMES[cur.id])||(cur&&cur.label)||'';
+  const rows=spots.filter(x=>!x.go).concat(screensOf(cur).filter(x=>x.text).map(x=>({id:x.id,title:'Next screen: '+(x.title||''),text:x.text})));
+  p.innerHTML='<div class="bar"><h2 style="flex:1">Grown-ups</h2><button type="button" id="parentSignOut">Sign out</button><button type="button" class="danger" id="parentDone">Close</button></div>'+
+    '<div class="vcard" id="vcard"></div>'+
+    '<h3 style="margin:6px 0 0;font-family:var(--display);font-weight:600;font-size:1.2rem">'+esc(name.replace(/^the /,'The '))+'</h3>'+
+    (rows.length?'':'<p style="font-size:1rem">There are no places in this adventure yet.</p>')+
+    rows.map((s,i)=>'<div class="vrow" id="row'+i+'"><div class="vhead"><h3>'+esc(s.title)+'</h3><span class="badge" id="pb'+i+'"></span></div><div id="pbody'+i+'" style="display:flex;flex-direction:column;gap:10px"></div><span class="state" id="ps'+i+'"></span></div>').join('');
+  p.hidden=false;syncNav();renderVoiceCard();$('parentDone').onclick=closePanel;$('parentSignOut').onclick=()=>{closePanel();signOut()};
+  rows.forEach((s,i)=>parentRow(s,i));
+}
+function parentRow(s,i){
+  const R={mode:'view',own:null,local:false,auto:null,take:null};
+  const load=async()=>{R.own=await cloudUrl(voicePath(s.id));R.local=false;
+    if(!R.own){const b=await get('voice:'+s.id);if(b){R.own=await toUrl(b);R.local=true}}
+    R.auto=voiceState.exists?await cloudUrl(autoPath(s.id)):null};
+  const msg=t=>{if($('ps'+i))$('ps'+i).textContent=t||''};
+  const draw=()=>{const body=$('pbody'+i);if(!body)return;
+    const useAuto=R.auto&&(!R.own||famPlays[playsKey(s.id)]==='auto');
+    $('pb'+i).textContent=useAuto?'Your voice (automatic)':R.own?(R.local?'Your recording (on this phone only)':'Your recording'):'Not recorded yet';
+    $('pb'+i).className='badge'+(R.own&&!useAuto?' own':'');
+    let h='';
+    if(R.mode==='view'||R.mode==='confirm'){
+      if(R.own&&R.auto)h+='<span class="hint" style="text-align:left">Which one plays?</span><div class="choice"><button type="button" id="co'+i+'" aria-pressed="'+!useAuto+'">Your recording</button><button type="button" id="ca'+i+'" aria-pressed="'+!!useAuto+'">Automatic</button></div>';
+      if(R.own||R.auto)h+=playerHtml('pp'+i,R.own?'px'+i:null);
+      if(R.mode==='confirm')h+='<p style="font-size:1rem">Delete your recording for this place? This can’t be undone.</p><div class="bar"><button type="button" class="danger" id="pxy'+i+'">Delete</button><button type="button" id="pxn'+i+'">Keep</button></div>';
+      else h+='<div class="bar"><button type="button" id="pr'+i+'">'+(R.own?'Replace':'Record it myself')+'</button></div>';
+    }else if(R.mode==='rec'||R.mode==='recording'){
+      const on=R.mode==='recording';
+      h+='<p class="words">Read this: “'+esc(s.text)+'”</p>'+
+        '<div class="recrow"><button type="button" class="recbtn sm" id="pm'+i+'" aria-label="'+(on?'Stop recording':'Start recording')+'">'+(on?STOP_SVG:MIC_SVG)+'</button>'+
+        '<span class="hint" style="flex:1;text-align:left" id="pt'+i+'">'+(on?'Recording 0:00 · tap to stop':'Tap to record')+'</span>'+
+        (on?'':'<button type="button" class="danger" id="pc'+i+'">Cancel</button>')+'</div>';
+    }else if(R.mode==='take'){
+      h+='<span class="hint" style="text-align:left">Listen back, then save</span>'+playerHtml('pq'+i,null)+
+        '<div class="bar"><button type="button" class="primary" id="pk'+i+'">Save</button><button type="button" id="pa'+i+'">Record again</button><button type="button" class="danger" id="pd'+i+'">Discard</button></div>';
+    }
+    body.innerHTML=h;
+    if($('pp'+i)){makePlayer($('pp'+i)).load(useAuto?R.auto:R.own)}
+    if($('co'+i)){$('co'+i).onclick=()=>{setPlays(s.id,'own');draw()};$('ca'+i).onclick=()=>{setPlays(s.id,'auto');draw()}}
+    if($('px'+i))$('px'+i).onclick=()=>{R.mode='confirm';draw()};
+    if($('pxn'+i))$('pxn'+i).onclick=()=>{R.mode='view';draw()};
+    if($('pxy'+i))$('pxy'+i).onclick=async()=>{$('pxy'+i).disabled=true;msg('Deleting…');await removeFile(voicePath(s.id));await del('voice:'+s.id);setPlays(s.id,'own');R.mode='view';await load();msg('');draw()};
+    if($('pr'+i))$('pr'+i).onclick=()=>{if(rec){msg('Finish the other recording first');return}R.mode='rec';msg('');draw()};
+    if($('pc'+i))$('pc'+i).onclick=()=>{R.mode='view';msg('');draw()};
+    if($('pm'+i))$('pm'+i).onclick=()=>R.mode==='recording'?(rec&&rec.r.stop()):startRec();
+    if($('pq'+i)&&R.take)makePlayer($('pq'+i)).load(R.take.url);
+    if($('pk'+i))$('pk'+i).onclick=async()=>{$('pk'+i).disabled=true;stop();
+      const ok=await saveVoice(s.id,R.take.blob,$('ps'+i),()=>{});
+      if(ok){URL.revokeObjectURL(R.take.url);R.take=null;setPlays(s.id,'own');R.mode='view';await load();msg('Saved');draw()}else if($('pk'+i))$('pk'+i).disabled=false};
+    if($('pa'+i))$('pa'+i).onclick=()=>{dropTake();R.mode='rec';draw();startRec()};
+    if($('pd'+i))$('pd'+i).onclick=()=>{dropTake();R.mode='view';msg('');draw()};
+  };
+  const dropTake=()=>{if(R.take){URL.revokeObjectURL(R.take.url);R.take=null}};
+  const startRec=async()=>{if(rec){msg('Finish the other recording first');return}stop();obPlayers.forEach(x=>x.stop());msg('');
+    let stream;try{stream=await getMic(false)}catch(e){msg('The microphone isn’t available. Check the browser allowed it.');return}
+    let r;try{r=newRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());msg('This device can’t record here.');return}
+    const chunks=[],t0=Date.now();r.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    const tick=setInterval(()=>{if($('pt'+i))$('pt'+i).textContent='Recording '+fmt((Date.now()-t0)/1000)+' · tap to stop'},250);
+    r.onstop=()=>{clearInterval(tick);stream.getTracks().forEach(t=>t.stop());rec=null;if(!$('pbody'+i))return;
+      const blob=new Blob(chunks,{type:(r.mimeType||'audio/webm').split(';')[0]});
+      if(!blob.size){R.mode='rec';draw();msg('Nothing was recorded. Try again.');return}
+      R.take={blob,url:URL.createObjectURL(blob)};R.mode='take';draw()};
+    rec={i,r};r.start();R.mode='recording';draw()};
+  load().then(draw);
 }
 
 async function showSpot(s){
-  const hasVoice=!!(await get('voice:'+s.id)),hasSound=!!(await get('sound:'+s.id))||!!BUILT_SOUNDS[s.id];
-  const localPic=await get('pic:'+s.id),bp=PICTURES[s.id];
-  const pic=(localPic||bp)?{src:localPic?await toUrl(localPic):bp.src,label:s.picLabel||(bp&&bp.label)||'See the picture',alt:(bp&&!localPic)?bp.alt:s.title}:null;
+  const hasVoice=!!(await voiceUrl(s.id)),hasSound=!!(s.soundUrl||BUILT_SOUNDS[s.id]);
+  const bp=PICTURES[s.id];
+  const pic=(s.picUrl||bp)?{src:s.picUrl||bp.src,label:s.picLabel||(bp&&bp.label)||'See the picture',alt:(bp&&!s.picUrl)?bp.alt:s.title}:null;
   $('panel').innerHTML='<h2>'+esc(s.title)+'</h2><p>'+esc(s.text)+'</p><div class="bar">'+
     '<button type="button" class="primary" id="pVoice"'+(hasVoice?'':' disabled')+'>Parent reads it</button>'+
     (hasSound?'<button type="button" class="primary" id="pSound">Hear the sound</button>':'')+
     (pic?'<button type="button" class="primary" id="pPic">'+esc(pic.label)+'</button>':'')+
-    '<button type="button" class="danger" id="pClose">Close</button></div>'+
-    '<div class="bar" id="ctl" hidden><button type="button" id="cPlay">Pause</button><button type="button" id="cReplay">Replay</button></div>'+
-    (hasVoice?'':'<span class="state">No parent recording yet.</span>');
-  $('panel').hidden=false;
-  $('pVoice').onclick=()=>play('voice:'+s.id);if(hasSound)$('pSound').onclick=()=>play('sound:'+s.id);
-  if(pic)$('pPic').onclick=()=>{$('picImg').src=pic.src;$('picImg').alt=pic.alt||'';$('picview').hidden=false;$('picClose').focus()};$('pClose').onclick=closePanel;$('cPlay').onclick=togglePlay;$('cReplay').onclick=replay;
+    '</div>'+
+    // the player's space is always there, so nothing moves when it appears
+    '<div class="cslot" id="cslot" aria-hidden="true"><span class="hint" style="text-align:left" id="cLabel"></span>'+
+    '<div class="player"><button type="button" class="pp" id="cPP" aria-label="Pause">'+PAUSE_SVG+'</button><div class="pbar"><i id="cBar"></i></div><span class="ptime" id="cTime"></span></div></div>'+
+    (hasVoice?'':'<span class="state">No parent recording yet.</span>')+
+    '<div class="bar"><button type="button" class="danger" id="pClose">Close</button></div>';
+  $('panel').hidden=false;syncNav();
+  const slot=label=>{$('cLabel').textContent='Playing: '+label;$('cBar').style.width='0';$('cTime').textContent='';$('cslot').classList.add('on');$('cslot').removeAttribute('aria-hidden')};
+  $('pVoice').onclick=()=>{slot('Parent reads it');play('voice:'+s.id)};if(hasSound)$('pSound').onclick=()=>{slot('Hear the sound');play('sound:'+s.id)};
+  $('cPP').onclick=togglePlay;
+  // clear the last picture first, and only show the new one once it has loaded, so the old one never flashes up
+  if(pic)$('pPic').onclick=()=>{const im=$('picImg');im.style.visibility='hidden';im.removeAttribute('src');
+    im.onload=()=>{im.style.visibility='visible'};im.onerror=()=>{im.style.visibility='visible'};
+    im.alt=pic.alt||'';im.src=pic.src;$('picview').hidden=false;$('picClose').focus()};$('pClose').onclick=closePanel;
 }
 
+// Admin: edit a hotspot. Changes are saved to the shared database, so every family sees them.
 function editSpot(s,pos){
   const isNew=!s;s=s||{id:'s'+Date.now().toString(36),title:'',text:'',yaw:pos.yaw,pitch:pos.pitch};
+  const d=JSON.parse(JSON.stringify(s)); // a working copy; only kept if Save works
+  let busy=0;
+  const multi=trip&&scenesOf(trip).length>1;
   $('panel').innerHTML='<h2>'+(isNew?'New hotspot':'Change hotspot')+'</h2>'+
-    '<label for="fTitle">Name<input type="text" id="fTitle" value="'+esc(s.title)+'"></label>'+
-    '<label for="fText">What it says<textarea id="fText">'+esc(s.text)+'</textarea></label>'+
-    '<div class="bar"><label class="filebtn" for="fSoundIn">Add a sound<input class="vh" type="file" id="fSoundIn" accept="audio/*"></label><button type="button" id="fSoundX">Remove</button><span class="state" id="sSound"></span></div>'+
-    '<div class="bar"><label class="filebtn" for="fPicIn">Add a picture<input class="vh" type="file" id="fPicIn" accept="image/*"></label><button type="button" id="fPicX">Remove</button><span class="state" id="sPic"></span></div>'+
-    '<label for="fPicLabel">Picture button name<input type="text" id="fPicLabel" value="'+esc(s.picLabel||(PICTURES[s.id]&&PICTURES[s.id].label)||'')+'" placeholder="See the picture"></label>'+
-    '<div class="bar"><button type="button" class="primary" id="fSave">Save</button>'+(isNew?'':'<button type="button" id="fDel">Delete</button>')+'<button type="button" class="danger" id="fCancel">Cancel</button></div>';
-  $('panel').hidden=false;
-  const vk='voice:'+s.id,sk='sound:'+s.id,pk='pic:'+s.id;
-  const refresh=async()=>{$('sSound').textContent=(await get(sk))?'Added on this phone':(BUILT_SOUNDS[s.id]?'Built-in sound':'None yet');
-    $('sPic').textContent=(await get(pk))?'Added on this phone':(PICTURES[s.id]?'Built-in picture':'None yet')};refresh();
-  const bind=(id,k)=>$(id).addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const ok=await put(k,f);if(!ok)$('sSound').textContent='Could not save on this phone';else refresh()});bind('fSoundIn',sk);
-  $('fPicIn').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const ok=await put(pk,f);if(!ok)$('sPic').textContent='Could not save on this phone';else refresh()});
-  $('fPicX').onclick=async()=>{await del(pk);refresh()};
-  $('fSoundX').onclick=async()=>{await del(sk);refresh()};
-  $('fCancel').onclick=()=>{if(isNew){del(sk);del(pk)}closePanel()};
-  $('fSave').onclick=()=>{const t=$('fTitle').value.trim();if(!t){$('fTitle').focus();return}
-    s.title=t;s.text=$('fText').value.trim();const pl=$('fPicLabel').value.trim();if(pl)s.picLabel=pl;else delete s.picLabel;if(isNew)spots.push(s);save();redraw();closePanel()};
-  if(!isNew)$('fDel').onclick=()=>{spots=spots.filter(x=>x.id!==s.id);save();del(vk);del(sk);del(pk);redraw();closePanel()};
-  $('fTitle').focus({preventScroll:true});
+    (multi?'<label for="fType">Type<select id="fType" style="font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--soft-bg);color:var(--fg)"><option value="">White ring (information)</option>'+
+      (sceneIdx<scenesOf(trip).length-1?'<option value="next">Green arrow to '+esc(placeName(sceneIdx+1).toLowerCase())+'</option>':'')+
+      (sceneIdx>0?'<option value="prev">Green arrow back to '+esc(placeName(sceneIdx-1).toLowerCase())+'</option>':'')+'</select></label>':'')+
+    '<div id="fRing" style="display:flex;flex-direction:column;gap:10px">'+
+    '<label for="fTitle">Name<input type="text" id="fTitle" value="'+esc(d.title)+'"></label>'+
+    '<label for="fText">What it says<textarea id="fText">'+esc(d.text)+'</textarea></label>'+
+    '<div class="bar"><label class="filebtn" for="fSoundIn">Add a sound<input class="vh" type="file" id="fSoundIn" accept="audio/*"></label><button type="button" class="remove" id="fSoundX">Remove</button><span class="state" id="sSound"></span></div>'+
+    '<div class="bar"><label class="filebtn" for="fPicIn">Add a picture<input class="vh" type="file" id="fPicIn" accept="image/*"></label><button type="button" class="remove" id="fPicX">Remove</button><span class="state" id="sPic"></span></div>'+
+    '<label for="fPicLabel">Picture button name<input type="text" id="fPicLabel" value="'+esc(d.picLabel||(PICTURES[d.id]&&PICTURES[d.id].label)||'')+'" placeholder="See the picture"></label></div>'+
+    '<div class="bar"><button type="button" class="primary" id="fSave">Save</button>'+(isNew?'':'<button type="button" class="remove" id="fDel">Delete</button>')+'<button type="button" class="danger" id="fCancel">Cancel</button></div>'+
+    '<span class="state" id="fMsg"></span>';
+  $('panel').hidden=false;syncNav();
+  const ftype=()=>$('fType')?$('fType').value:'';
+  if($('fType')){$('fType').value=d.go||'';const sync=()=>{$('fRing').hidden=!!ftype()};$('fType').onchange=sync;sync()}
+  const refresh=()=>{$('sSound').textContent=d.soundUrl?'Added':(BUILT_SOUNDS[d.id]?'Built-in sound':'None yet');
+    $('sPic').textContent=d.picUrl?'Added':(PICTURES[d.id]?'Built-in picture':'None yet');$('fSave').disabled=busy>0};refresh();
+  const addFile=(input,kind,label)=>$(input).addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+    const path='content/'+cur.id+'/'+d.id+'/'+kind+'-'+Date.now();busy++;$(label).textContent='Uploading…';$('fSave').disabled=true;
+    try{const u=await upload(path,f,kind==='picture'?'image':'audio');if(kind==='sound'){d.soundUrl=u;d.soundPath=path}else{d.picUrl=u;d.picPath=path}}
+    catch(err){$('fMsg').textContent='The file didn’t upload. Check you’re signed in as an admin and try again.'}
+    busy--;refresh()});
+  addFile('fSoundIn','sound','sSound');addFile('fPicIn','picture','sPic');
+  $('fSoundX').onclick=()=>{delete d.soundUrl;delete d.soundPath;refresh()};
+  $('fPicX').onclick=()=>{delete d.picUrl;delete d.picPath;refresh()};
+  $('fCancel').onclick=closePanel;
+  const commit=async next=>{const before=spots;spots=next;$('fMsg').textContent='Saving…';$('fSave').disabled=true;
+    if(await save()){redraw();closePanel()}else{spots=before;$('fMsg').textContent='Couldn’t save. Check you’re signed in as an admin, then try again.';refresh()}};
+  $('fSave').onclick=()=>{
+    if(ftype()){d.go=ftype();d.title='';d.text='';delete d.soundUrl;delete d.soundPath;delete d.picUrl;delete d.picPath;delete d.picLabel;
+      commit(isNew?spots.concat([d]):spots.map(x=>x.id===d.id?d:x));return}
+    delete d.go;
+    const t=$('fTitle').value.trim();if(!t){$('fTitle').focus();return}
+    d.title=t;d.text=$('fText').value.trim();const pl=$('fPicLabel').value.trim();if(pl)d.picLabel=pl;else delete d.picLabel;
+    commit(isNew?spots.concat([d]):spots.map(x=>x.id===d.id?d:x))};
+  if(!isNew)$('fDel').onclick=()=>commit(spots.filter(x=>x.id!==d.id));
+  if(!ftype())$('fTitle').focus({preventScroll:true});
 }
+// ---- Voice setup: welcome, script, recorder, consent, create ----
+const SCRIPT=`Hello! Today we’re going on an adventure with Max.
+
+Max is putting on his coat and his comfy shoes. He checks his bag: a snack, a drink, and his headphones, just in case.
+
+We walk to the station together. Can you hear the trains? Some are quiet, and some go whoosh as they rush past.
+
+When the doors open, we step inside and find a seat. Max likes to look out of the window and count the stations: one, two, three.
+
+Sometimes it gets busy and a little bit loud. That’s okay. Max takes a slow, deep breath, and holds my hand.
+
+Look! There’s a map on the wall. It shows every stop on our journey.
+
+Soon we’ll be there, and we can explore somewhere new.
+
+Well done, Max. You were brave today, and I’m very proud of you.
+
+Shall we go on another adventure tomorrow?
+
+Today we’re going to the big shop. It’s called Costco, and it’s very, very big!
+
+The trolleys are huge. Max helps to push ours, slowly and carefully.
+
+Look up! The shelves go all the way to the ceiling. There are boxes of cereal, piles of fruit, and big bags of pasta.
+
+Can you hear the beeping? That’s the tills. Each beep means something has been scanned. It’s a normal sound.
+
+Some people are talking, and someone is laughing. If it feels too noisy, we can stop, put on our headphones, and have a little rest.
+
+Oh, I can smell something yummy. That’s the food court. Should we have a snack before we go home?
+
+Max chooses a drink and sits down at a table. He did so well today.
+
+What was your favourite part? Was it the trolleys, the beeping tills, or the snack at the end?`;
+const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const PLAY_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg>';
+const PAUSE_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="#fff"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#fff"/></svg>';
+
+// A familiar play/pause bar
+const obPlayers=[];
+function makePlayer(el){
+  const btn=el.querySelector('.pp'),bar=el.querySelector('.pbar i'),tm=el.querySelector('.ptime'),idle=tm.textContent;let a=null,url=null;
+  const icon=on=>{btn.innerHTML=on?PAUSE_SVG:PLAY_SVG;btn.setAttribute('aria-label',on?'Pause':'Play')};
+  const api={load(u){api.stop();url=u;tm.textContent=idle},stop(){if(a){a.pause();a=null}icon(false);bar.style.width='0'}};
+  btn.onclick=()=>{if(!url)return;
+    if(a&&!a.paused){a.pause();icon(false);return}
+    if(!a){stop();obPlayers.forEach(p=>{if(p!==api)p.stop()});a=new Audio(url);a.muted=muted;
+      a.ontimeupdate=()=>{if(!a)return;const d=a.duration;if(d&&isFinite(d)){bar.style.width=(a.currentTime/d*100)+'%';tm.textContent=fmt(a.currentTime)+' / '+fmt(d)}else tm.textContent=fmt(a.currentTime)};
+      a.onended=()=>{icon(false);bar.style.width='100%';a=null}}
+    a.play().then(()=>icon(true)).catch(()=>{})};
+  api.el=el;for(let k=obPlayers.length-1;k>=0;k--)if(obPlayers[k].el&&!document.body.contains(obPlayers[k].el))obPlayers.splice(k,1);
+  obPlayers.push(api);return api}
+const reviewPlayer=makePlayer($('obPlayer')),samplePlayer=makePlayer($('obSample'));
+const transPlayer=makePlayer($('transPlayer'));
+
+let obFrom='first';
+function obShow(n){for(let k=1;k<=6;k++)$('ob'+k).hidden=k!==n;$('ob').scrollTop=0}
+function openOnboarding(n,from){stop();obFrom=from||'first';$('menu').hidden=true;$('entry').hidden=true;$('top').hidden=true;
+  $('obScript').textContent=SCRIPT;resetRecorder();$('ob').hidden=false;obShow(n)}
+function closeOnboarding(silent){recCancel();obPlayers.forEach(p=>p.stop());$('ob').hidden=true;if(silent)return;
+  if(cur)$('top').hidden=false;else $('menu').hidden=false}
+$('obSetup').onclick=()=>obShow(2);
+$('obManual').onclick=()=>{markOnboarded();closeOnboarding();if(!cur)$('menuHint').hidden=false};
+$('obSkip').onclick=()=>{markOnboarded();closeOnboarding()};
+$('obBack2').onclick=()=>{if(obFrom==='grownups')closeOnboarding();else obShow(1)};
+$('obBegin').onclick=()=>{resetRecorder();obShow(3)};
+// Laptops and computers get a gentle nudge to record on a phone instead (they can still carry on)
+const onPhone=(()=>{const d=navigator.userAgentData;if(d&&typeof d.mobile==='boolean'&&d.mobile)return true;
+  const ua=navigator.userAgent||'';return /Android|iPhone|iPad|iPod|Mobile/i.test(ua)&&!/CrOS/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)})();
+$('obLaptop').hidden=onPhone;
+$('obBack3').onclick=()=>{resetRecorder();obShow(2)};
+$('obBack4').onclick=()=>obShow(3);
+$('obAgree').onchange=()=>{$('obCreate').disabled=!$('obAgree').checked};
+$('obStart').onclick=()=>{markOnboarded();closeOnboarding()};
+
+// Recorder: red microphone to start, live sound level, timer and progress towards one minute, red stop
+let obRec=null,obBlob=null,obUrl=null;
+function recCancel(){if(obRec){obRec.cancelled=true;try{obRec.r.stop()}catch(e){}}}
+function resetRecorder(){recCancel();reviewPlayer.stop();obBlob=null;if(obUrl){URL.revokeObjectURL(obUrl);obUrl=null}
+  $('obIdle').hidden=false;$('obRecording').hidden=true;$('obReview').hidden=true;$('obRecTitle').textContent='Read this out loud';
+  $('obRecMsg').textContent='';$('obAgree').checked=false;$('obCreate').disabled=true;$('obMsg').textContent='';$('obScript').scrollTop=0}
+$('obMic').onclick=async()=>{
+  stop();$('obRecMsg').textContent='';
+  let stream;
+  try{stream=await getMic(true)}
+  catch(e){$('obRecMsg').textContent='The microphone isn’t available. Check the browser allowed it, then try again.';return}
+  let r;try{r=newRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());$('obRecMsg').textContent='This phone can’t record here.';return}
+  const chunks=[];r.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  let ctx2=null,an=null,raf=0;
+  try{ctx2=new (window.AudioContext||window.webkitAudioContext)();if(ctx2.resume)ctx2.resume().catch(()=>{});an=ctx2.createAnalyser();an.fftSize=1024;ctx2.createMediaStreamSource(stream).connect(an)}catch(e){an=null}
+  let peak=0.05; // loudest recent level; bars are drawn against it so quiet microphones still show movement
+  const cv=$('obWave'),cx=cv.getContext('2d'),bars=[],buf=an?new Uint8Array(an.fftSize):null;
+  const col=getComputedStyle(document.documentElement).getPropertyValue('--danger').trim()||'#c0392b';
+  const t0=Date.now();let last=0;
+  const tick=()=>{const sec=(Date.now()-t0)/1000;$('obTime').textContent=fmt(sec);$('obBar').style.width=Math.min(100,sec/120*100)+'%';
+    $('obBar').classList.toggle('short',sec<30);
+    $('obStage').textContent=sec<30?'Keep reading. At least 30 seconds is needed.':sec<120?'That’s enough to stop. Keep going for the best result.':'Perfect. You can stop now.';
+    if(an&&Date.now()-last>60){last=Date.now();an.getByteTimeDomainData(buf);let sq=0;for(let k=0;k<buf.length;k++){const v=(buf[k]-128)/128;sq+=v*v}
+      const lvl=Math.sqrt(sq/buf.length);peak=Math.max(lvl,peak*0.995,0.02);
+      bars.push(Math.min(1,lvl/peak));if(bars.length>48)bars.shift();cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle=col;const w=cv.width/48;
+      bars.forEach((v,k)=>{const h=Math.min(cv.height,Math.max(4,v*cv.height));cx.fillRect(k*w+3,(cv.height-h)/2,w-6,h)})}
+    if(sec>=240){if(obRec)obRec.r.stop();return} // stop automatically at 4 minutes
+    raf=requestAnimationFrame(tick)};
+  r.onstop=()=>{cancelAnimationFrame(raf);stream.getTracks().forEach(t=>t.stop());if(ctx2)ctx2.close().catch(()=>{});
+    const me=obRec;obRec=null;if(me&&me.cancelled)return;
+    const sec=(Date.now()-t0)/1000,blob=new Blob(chunks,{type:(r.mimeType||'audio/webm').split(';')[0]});
+    $('obRecording').hidden=true;
+    if(!blob.size||sec<30){$('obIdle').hidden=false;$('obRecTitle').textContent='Read this out loud';
+      $('obRecMsg').textContent=blob.size?'That was under 30 seconds. Please record again and read for at least 30 seconds, or about 2 minutes for the best result.':'Nothing was recorded. Please try again.';return}
+    obBlob=blob;obUrl=URL.createObjectURL(blob);reviewPlayer.load(obUrl);$('obReview').hidden=false;$('obRecTitle').textContent='Listen back';
+    $('obRecMsg').textContent=''};
+  obRec={r};r.start();$('obIdle').hidden=true;$('obRecording').hidden=false;$('obRecTitle').textContent='Recording…';
+  cx.clearRect(0,0,cv.width,cv.height);tick()};
+$('obStop').onclick=()=>{if(obRec)obRec.r.stop()};
+$('obAgain').onclick=()=>resetRecorder();
+$('obUse').onclick=()=>{reviewPlayer.stop();$('obAgree').checked=false;$('obCreate').disabled=true;$('obMsg').textContent='';obShow(4)};
+
+// Create the voice, then voiceovers for every place, with a waiting screen that shows progress
+// Steps: 0 upload, 1 create voice, 2 read the places (one part per adventure), 3 sample. Rough expected seconds per part.
+const WAIT_NAMES={costco:'Costco',tube:'the train',train:'the train',airport:'the airport','christmas-market':'the Christmas market',park:'the park'};
+const wait={parts:[],i:0,t0:0,partT0:0,timer:0,raf:0,voiceMade:false,busy:false};
+function waitParts(){return [{label:'Uploading your recording',dot:0,secs:4},{label:'Creating your voice',dot:1,secs:15}]
+  .concat(ADVENTURES.map(a=>({label:'Reading the places ('+(WAIT_NAMES[a.id]||a.label)+')',dot:2,secs:15})))
+  .concat([{label:'Making your sample',dot:3,secs:4}])}
+function waitDraw(){const P=wait.parts,i=wait.i,el=(Date.now()-wait.partT0)/1000,total=P.reduce((n,p)=>n+p.secs,0);
+  let before=0;for(let k=0;k<i;k++)before+=P[k].secs;
+  // inside a step the bar creeps towards the end of that step but never reaches it until the step really finishes
+  const inStep=P[i]?P[i].secs*Math.min(0.9,el/P[i].secs):0,pct=Math.round(Math.min(99,(before+inStep)/total*100));
+  $('obWBar').style.width=pct+'%';$('obWBarWrap').setAttribute('aria-valuenow',pct);
+  const slow=(P[i]&&el>Math.max(30,P[i].secs*3))||(Date.now()-wait.t0)/1000>90;
+  $('obSlow').hidden=!slow;$('obLeft').hidden=slow;
+  let left=0;for(let k=i;k<P.length;k++)left+=P[k].secs;left=Math.max(0,left-Math.min(el,P[i]?P[i].secs:0));
+  $('obLeft').textContent=left>45?'About a minute left':left>8?'About '+Math.ceil(left/10)*10+' seconds left':'Almost there'}
+function waitStep(i){wait.i=i;wait.partT0=Date.now();const p=wait.parts[i];$('obProgress').textContent=p.label;
+  [...document.querySelectorAll('#ob5 .wdots span')].forEach((d,k)=>{d.className=k<p.dot?'done':k===p.dot?'now':''});waitDraw()}
+function waitSpin(){const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=Date.now();
+  const f=()=>{const a=(Date.now()-t0)/1000*(reduce?0.4:1.6);
+    for(let k=0;k<3;k++){const ph=a+k*Math.PI/3,m=$('wm'+k);if(m)m.setAttribute('rx',Math.abs(28*Math.cos(ph)).toFixed(1))}
+    wait.raf=requestAnimationFrame(f)};f()}
+function waitStart(){wait.parts=waitParts();wait.t0=Date.now();wait.busy=true;$('obErr').hidden=true;$('obWaiting').hidden=false;
+  $('obWaitTitle').textContent='Setting up your voice';obShow(5);cancelAnimationFrame(wait.raf);waitSpin();
+  clearInterval(wait.timer);wait.timer=setInterval(waitDraw,500)}
+function waitStop(){wait.busy=false;clearInterval(wait.timer);cancelAnimationFrame(wait.raf)}
+function waitError(msg){waitStop();$('obWaiting').hidden=true;$('obWaitTitle').textContent='That didn’t work';$('obErrMsg').textContent=msg;$('obErr').hidden=false}
+// The phone's own "leave this page?" warning while setup is running
+window.addEventListener('beforeunload',e=>{if(wait.busy){e.preventDefault();e.returnValue=''}});
+function errText(e){const c=e&&e.code||'';
+  if(c.indexOf('unauthenticated')>=0)return 'You’ve been signed out. Sign in again, then try again. Your recording is kept.';
+  if(c.indexOf('not-found')>=0||c.indexOf('invalid-argument')>=0)return 'Your recording didn’t upload properly. Try again. Your recording is kept, so you don’t need to read it again.';
+  if(!navigator.onLine)return 'Your phone seems to be offline. Check your internet, then try again. Your recording is kept.';
+  return 'We couldn’t set up your voice just now. Try again in a moment. Your recording is kept, so you don’t need to read it again.'}
+async function runSetup(){
+  if(!fns||!st||!uid()){$('obMsg').textContent='Please sign in again, then try.';return}
+  waitStart();
+  try{
+    if(!wait.voiceMade){
+      waitStep(0);
+      const ext={'audio/webm':'webm','audio/mp4':'m4a','audio/ogg':'ogg','audio/mpeg':'mp3','audio/wav':'wav'}[obBlob.type]||'webm';
+      const path='families/'+uid()+'/sample/sample-'+Date.now()+'.'+ext;
+      await upload(path,obBlob,'audio');
+      waitStep(1);
+      await fns.httpsCallable('createVoice')({samplePath:path,consent:true});
+      wait.voiceMade=true;voiceState.exists=true;voiceState.loaded=true;forgetAuto();
+    }
+    // any voiceover that fails here is made later, the next time that place is opened
+    for(let k=0;k<ADVENTURES.length;k++){waitStep(2+k);
+      for(const a of scenesOf(ADVENTURES[k])){const list=(await fetchSpots(a))||a.builtIn;await ensureVoiceovers(a,voiceItems(a,list))}}
+    waitStep(2+ADVENTURES.length);
+    forgetAuto();delete urlCache['families/'+uid()+'/auto/sample.mp3'];
+    try{samplePlayer.load(await cloudUrl('families/'+uid()+'/auto/sample.mp3'))}catch(e){}
+    $('obWBar').style.width='100%';waitStop();wait.voiceMade=false;markOnboarded();obShow(6);
+  }catch(e){waitError(errText(e))}
+}
+$('obCreate').onclick=()=>{if(!$('obAgree').checked||!obBlob)return;wait.voiceMade=false;runSetup()};
+$('obRetry').onclick=()=>runSetup();
+
+// Grown-ups: the "your voice" card at the top
+function renderVoiceCard(){const c=$('vcard');if(!c)return;
+  const head=t=>'<b style="font-family:var(--display);font-weight:600;font-size:1.1rem">'+t+'</b>';
+  if(voiceState.exists){
+    c.innerHTML=head('Your voice is set up')+'<p>Places without your own recording use your automatic voice.</p>'+
+      '<div class="bar"><button type="button" id="vRedo">Set up again</button><button type="button" class="remove" id="vDel">Delete my voice</button></div>'+
+      '<div id="vConfirm" hidden><p>Delete your voice and all automatic voiceovers? This can’t be undone.</p><div class="bar"><button type="button" class="danger" id="vDelYes">Delete</button><button type="button" id="vDelNo">Keep</button></div></div>'+
+      '<span class="state" id="vMsg"></span>';
+    $('vRedo').onclick=()=>{closePanel();openOnboarding(2,'grownups')};
+    $('vDel').onclick=()=>{$('vConfirm').hidden=false};$('vDelNo').onclick=()=>{$('vConfirm').hidden=true};
+    $('vDelYes').onclick=async()=>{$('vDelYes').disabled=true;$('vMsg').textContent='Deleting…';
+      try{await fns.httpsCallable('deleteVoice')({});voiceState.exists=false;forgetAuto();openParent()}
+      catch(e){$('vMsg').textContent='Couldn’t delete just now. Please try again.';$('vDelYes').disabled=false}};
+  }else{
+    c.innerHTML=head('Set up my voice')+'<p>Create voiceovers automatically in your voice.</p><div class="bar"><button type="button" class="primary" id="vSetup">Set up my voice</button></div>';
+    $('vSetup').onclick=()=>{closePanel();openOnboarding(2,'grownups')};
+  }
+}
+
 openDb();
 })();
 </script>

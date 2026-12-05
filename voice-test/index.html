@@ -74,6 +74,7 @@ button.remove{color:var(--danger);border-color:var(--danger);background:transpar
 .pbar{height:8px;border-radius:4px;background:var(--line);width:100%;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--btn);border-radius:4px}
 .hint{font-size:.85rem;color:var(--muted);text-align:center}
 .plink{font-size:.85rem;color:var(--muted);text-decoration:underline;padding:10px;align-self:center}
+.plinks{margin:0;text-align:center;color:var(--muted);font-size:.85rem}.plinks .plink{padding:10px 6px}
 #obWave{width:100%;max-width:320px;height:64px}
 .vrow{border:2px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .vhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -171,7 +172,7 @@ button.back svg{width:26px;height:26px}
   <label class="remember" for="remember" id="rememberRow" hidden><input type="checkbox" id="remember"> Keep me signed in on this device</label>
   <button type="button" class="primary" id="loginSignOut" hidden>Sign out</button>
   <p class="loginMsg" id="loginMsg">Loading…</p>
-  <a class="plink" href="../privacy.html" target="_blank" rel="noopener">Privacy policy</a>
+  <p class="plinks"><a class="plink" href="../privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a class="plink" href="../terms.html" target="_blank" rel="noopener">Terms of use</a></p>
 </div>
 
 <!-- Voice setup: shown once to each family after their first sign-in, and from Grown-ups -->
